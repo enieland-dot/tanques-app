@@ -8,5 +8,5 @@ Mobiele web-app met de stalplattegrond (tanques.nieland.es).
 - `src/sheet/` bevat de extractie uit MAPA CAVALLS.xlsx.
 
 ## Rollen
-Iedereen met een login kan kijken. Wijzigen kan alleen wie in de tabel `editors` staat
+Iedereen met de link kan kijken (ook zonder login). Wijzigen kan alleen wie in de tabel `editors` staat
 (Supabase → Table Editor → editors → Insert row → e-mailadres van de gebruiker).

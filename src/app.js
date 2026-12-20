@@ -297,13 +297,14 @@ function hrow(h, withMap) {
 function renderList() {
   const qq = norm($('q').value); const hs = sorted().filter(h => !qq || norm(h.name).includes(qq));
   const none = hs.filter(h => !h.locs.length), some = hs.filter(h => h.locs.length);
-  $('list').innerHTML = `<div class="row"><button class="btn pri" id="addh">${L('+ Paard toevoegen')}</button>${mode === 'sb' ? `<button class="btn" id="logout">${L('Uitloggen')}</button>` : ''}</div>
+  $('list').innerHTML = `<div class="row"><button class="btn pri" id="addh">${L('+ Paard toevoegen')}</button>${mode === 'sb' ? (sbAuthed ? `<button class="btn" id="logout">${L('Uitloggen')}</button>` : `<button class="btn acc" id="login">${L('Inloggen')}</button>`) : ''}</div>
     <h2>${L('{c} paarden met een plek', {c: some.length})}</h2>${some.map(h => hrow(h, true)).join('')}
     ${mode === 'sb' ? '' : ''}${none.length ? `<h2>${L('Nog zonder plek ({c})', {c: none.length})}</h2><p class="note">${L('Deze paarden staan wel in de kenmerkenlijst, maar niet op de plattegrond.')}</p>${none.map(h => hrow(h, false)).join('')}` : ''}`;
 }
 $('list').addEventListener('click', e => {
   if (e.target.id === 'addh') return openEdit(null);
   if (e.target.id === 'logout') return window.stalLogout();
+  if (e.target.id === 'login') return loginForm();
   const m = e.target.closest('[data-a="map"]'); if (m) { e.stopPropagation(); return showOnMap(m.dataset.h, m.dataset.p); }
   const b = e.target.closest('[data-a="open"]'); if (b) openHorse(b.dataset.h);
 });
@@ -365,14 +366,16 @@ loadLocalPhotos().then(() => { if (mode === 'local') renderAll(); });
 
 const CFG = window.STAL_CONFIG || {};
 function rowToHorse(x) { return {id: String(x.id), name: String(x.name || x.id), locs: Array.isArray(x.locs) ? x.locs.filter(l => typeof l === 'string') : [], t: x.t && typeof x.t === 'object' ? {...x.t} : {}, ph: x.ph && typeof x.ph === 'object' ? {...x.ph} : null}; }
+let sbAuthed = false;
 async function sbStart() {
-  setSync(false, 'Laden…');
+  setSync(false, 'Laden…'); sb.removeAllChannels();
+  sbAuthed = !!(await sb.auth.getSession()).data.session;
   const {data, error} = await sb.from('horses').select('*');
   if (error) { setSync(false, 'Fout bij laden'); toast(L('Laden mislukt: ') + error.message, false); return; }
-  const role = await sb.rpc('is_editor');
+  const role = sbAuthed ? await sb.rpc('is_editor') : {data: false};
   canEdit = !role.error && role.data === true; document.body.classList.toggle('ro', !canEdit);
   const n = {}; for (const r of data) n[r.id] = rowToHorse(r); H = n; mode = 'sb'; setSync(true, 'Gedeeld'); renderAll();
-  if (!canEdit) toast(L('Je kunt alleen kijken. Wijzigen kan alleen een beheerder.'), false);
+  if (!canEdit && sbAuthed) toast(L('Je kunt alleen kijken. Wijzigen kan alleen een beheerder.'), false);
   if (!data.length && canEdit) openSheet(`<h3>${L('Database is nog leeg')}</h3><div class="sub">${L('Laad eenmalig de {c} paarden en stallen uit de spreadsheet.', {c: D.horses.length})}</div><div class="row"><button class="btn acc" id="seedgo">${L('Startgegevens laden')}</button></div>`), $('seedgo').onclick = async () => {
     $('seedgo').disabled = true; $('seedgo').textContent = L('Bezig…');
     const rows = D.horses.map(h => ({id: h.id, name: h.name, locs: h.locs, t: h.t || {}, ph: null, upd: Date.now()}));
@@ -383,7 +386,7 @@ async function sbStart() {
   sb.channel('horses-live').on('postgres_changes', {event: '*', schema: 'public', table: 'horses'}, p => {
     if (p.eventType === 'DELETE') { delete H[p.old.id]; } else if (p.new && p.new.id) { H[p.new.id] = rowToHorse(p.new); }
     renderAll(); if (sheetFor && H[sheetFor] && !document.querySelector('#edf')) { const k = $('sheet').scrollTop; openHorse(sheetFor); $('sheet').scrollTop = k; }
-  }).subscribe(s => setSync(s === 'SUBSCRIBED', s === 'SUBSCRIBED' ? (canEdit ? 'Gedeeld' : 'Alleen kijken') : 'Verbinden…'));
+  }).subscribe(s => setSync(s === 'SUBSCRIBED', s === 'SUBSCRIBED' ? (canEdit ? 'Gedeeld' : sbAuthed ? 'Alleen kijken' : 'Inloggen') : 'Verbinden…'));
 }
 function loginForm(msg) {
   openSheet(`<h3>${L('Inloggen')}</h3><div class="sub">${L('Log één keer in op dit toestel om de stal te bekijken en te wijzigen.')}</div>
@@ -391,14 +394,14 @@ function loginForm(msg) {
     <label for="l-pw">${L('Wachtwoord')}</label><input id="l-pw" type="password" autocomplete="current-password" required>
     ${msg ? `<p class="note" style="color:#c0392b">${esc(msg)}</p>` : ''}
     <div class="row"><button class="btn pri" type="submit">${L('Inloggen')}</button></div></form>`);
-  $('scrim').onclick = null;
-  $('lf').addEventListener('submit', async e => { e.preventDefault(); const {error} = await sb.auth.signInWithPassword({email: $('l-mail').value.trim(), password: $('l-pw').value}); if (error) return loginForm(L('Inloggen mislukt: controleer e-mail en wachtwoord.')); $('scrim').onclick = closeSheet; closeSheet(); sbStart(); });
+  $('lf').addEventListener('submit', async e => { e.preventDefault(); const {error} = await sb.auth.signInWithPassword({email: $('l-mail').value.trim(), password: $('l-pw').value}); if (error) return loginForm(L('Inloggen mislukt: controleer e-mail en wachtwoord.')); closeSheet(); sbStart(); });
 }
+$('sync').addEventListener('click', () => { if (mode === 'sb' && !sbAuthed) loginForm(); });
 window.stalLogout = async () => { if (sb) { await sb.auth.signOut(); location.reload(); } };
 if (CFG.url && CFG.key && window.supabase) {
   sb = window.supabase.createClient(CFG.url, CFG.key, {auth: {persistSession: true, autoRefreshToken: true}});
   H = {}; renderAll(); setSync(false, 'Inloggen');
-  sb.auth.getSession().then(({data}) => data.session ? sbStart() : loginForm());
+  sbStart();
 }
 
 (async () => {

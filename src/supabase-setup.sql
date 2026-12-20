@@ -54,3 +54,8 @@ drop policy if exists "fotos uploaden" on storage.objects;
 drop policy if exists "fotos vervangen" on storage.objects;
 create policy "fotos uploaden" on storage.objects for insert to authenticated with check (bucket_id = 'fotos' and public.is_editor());
 create policy "fotos vervangen" on storage.objects for update to authenticated using (bucket_id = 'fotos' and public.is_editor());
+
+-- ===== Kijken zonder inloggen (alleen lezen) =====
+grant select on public.horses to anon;
+drop policy if exists "stal lezen" on public.horses;
+create policy "stal lezen" on public.horses for select to anon, authenticated using (true);
