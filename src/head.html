@@ -116,14 +116,20 @@ dt{color:var(--mute)}dd{margin:0}
 @media(min-width:900px){.list{max-width:900px;margin:0 auto;width:100%}}
 @media(prefers-reduced-motion:reduce){.sheet{transition:none}.hc.flash{animation:none;background:var(--acc);color:#fff}}
 body.ro [data-a=photo],body.ro [data-a=move],body.ro [data-a=unloc],body.ro [data-a=addloc],body.ro [data-a=edit],body.ro [data-a=putpick],body.ro #addh,body.ro .ro-hide{display:none!important}
-#sync{cursor:pointer}
+.acct{height:36px;padding:0 12px 0 10px;border-radius:18px;background:#fff;color:var(--brand);font-weight:800;font-size:13px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.acct.in{background:rgba(255,255,255,.16);color:#fff}
+.acct[hidden]{display:none}
+@media(max-width:520px){.acct.in span{display:none}.acct.in{padding:0 9px}}
+@media(max-width:560px){header{grid-template-columns:minmax(0,1fr) auto;row-gap:8px}header .sbox{grid-column:1/-1;grid-row:2}}
+.lockbox{margin-top:14px;padding:12px;border-radius:12px;background:var(--card);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.lockbox p{margin:0;flex:1 1 180px;font-size:14px}
 </style>
 </head>
 <body>
 <header>
   <h1>Les Tanques<small id="sub">Stal</small></h1>
   <div class="sbox" id="sbox"><input id="q" type="text" inputmode="search" enterkeyhint="search" placeholder="Zoek paard…" autocomplete="off" aria-label="Zoek paard op naam"><button class="x" id="qx" aria-label="Wissen">×</button></div>
-  <div class="hr"><div id="sync"><i></i><span></span></div><button id="lang" class="lang">ES</button></div>
+  <div class="hr"><div id="sync"><i></i><span></span></div><button id="acct" class="acct" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span></span></button><button id="lang" class="lang">ES</button></div>
 </header>
 <main>
   <div class="sres" id="sres"></div>

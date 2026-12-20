@@ -235,7 +235,8 @@ function openHorse(hid, viaPid) {
     ${h.locs.length ? `<div class="locs">${h.locs.map(l => `<div class="loc"><i style="background:${PL[l] ? G[PL[l].g].color : '#ccc'}"></i><span>${esc(plName(l))}</span><button class="btn sm" data-a="show" data-p="${esc(l)}">${L('Kaart')}</button>${h.locs.length > 1 ? `<button class="btn sm" data-a="move" data-p="${esc(l)}">${L('Verplaats')}</button>` : ''}<button class="btn sm" data-a="unloc" data-p="${esc(l)}" aria-label="${esc(L('Weghalen uit {p}', {p: plName(l)}))}">${L('Weg')}</button></div>`).join('')}</div>` : ''}
     <button class="btn sm" data-a="addloc" style="margin-top:8px">${L('+ Extra plek (bv. box én paddock)')}</button>
     ${traits ? `<dl>${traits}</dl>` : `<p class="note">${L('Nog geen kenmerken ingevuld.')}</p>`}
-    <div class="row"><button class="btn" data-a="edit">${L('Naam en kenmerken bewerken')}</button></div>`);
+    <div class="row"><button class="btn" data-a="edit">${L('Naam en kenmerken bewerken')}</button></div>
+    ${!canEdit && mode === 'sb' ? (sbAuthed ? `<div class="lockbox"><p>${L('Je kunt alleen kijken. Wijzigen kan alleen een beheerder.')}</p></div>` : `<div class="lockbox"><p>${L('Log in om dit paard te verplaatsen, te bewerken of een foto toe te voegen.')}</p><button class="btn acc" data-a="login">${L('Inloggen')}</button></div>`) : ''}`);
   photoFor = hid;
 }
 function openEdit(hid) {
@@ -272,6 +273,8 @@ function openPutHere(pid) {
 }
 $('sheet').addEventListener('click', e => {
   const b = e.target.closest('[data-a]'); if (!b) return; const a = b.dataset.a, hid = sheetFor;
+  if (a === 'login') return loginForm();
+  if (a === 'logout') return window.stalLogout();
   if (!canEdit && !['show', 'back', 'close', 'open'].includes(a)) return;
   if (a === 'photo') { photoFor = hid; return; }
   if (a === 'move') return startPick(hid, b.dataset.p || null);
@@ -339,6 +342,13 @@ $('tabs').addEventListener('click', e => { const b = e.target.closest('button');
 
 function renderAll() { const bp = byPlace(); renderMap(bp); renderStal(bp); renderList(); renderSearch(); }
 let syncTxt = 'Laden…';
+function setAcct() {
+  const b = $('acct'); b.hidden = mode !== 'sb';
+  b.classList.toggle('in', sbAuthed);
+  b.querySelector('span').textContent = sbAuthed ? L('Account') : L('Inloggen');
+  b.setAttribute('aria-label', sbAuthed ? L('Account') : L('Inloggen'));
+}
+$('acct').addEventListener('click', () => sbAuthed ? openAccount() : loginForm());
 function setSync(ok, txt) { syncTxt = txt; $('sync').classList.toggle('ok', ok); $('sync').querySelector('span').textContent = L(txt); }
 
 addEventListener('claude:export', e => e.detail.setRows('#list', sorted().map(h => ({Paard: h.name, Plek: h.locs.map(plName).join(', '), ...Object.fromEntries(FIELDS.map(([k, l]) => [l, (h.t || {})[k] || '']))}))));
@@ -351,7 +361,7 @@ function applyLang() {
   for (const b of $('tabs').children) b.textContent = L({map: 'Plattegrond', stal: 'Stallen', paard: 'Paarden'}[b.dataset.v]);
   $('bcancel').textContent = L('Annuleer'); $('tundo').textContent = L('Ongedaan maken');
   $('lang').textContent = LANG.toUpperCase(); $('lang').setAttribute('aria-label', L('Taal') + ': ' + LANG.toUpperCase());
-  $('sync').querySelector('span').textContent = L(syncTxt);
+  $('sync').querySelector('span').textContent = L(syncTxt); if (mode === 'sb') setAcct();
   drawZones(); renderAll();
   if (pick) $('btext').textContent = L('{n}: tik op een plek om te verplaatsen, of op een ander paard om te wisselen.', {n: H[pick.hid].name});
   if (sheetFor && H[sheetFor] && !document.querySelector('#edf')) openHorse(sheetFor);
@@ -374,7 +384,7 @@ async function sbStart() {
   if (error) { setSync(false, 'Fout bij laden'); toast(L('Laden mislukt: ') + error.message, false); return; }
   const role = sbAuthed ? await sb.rpc('is_editor') : {data: false};
   canEdit = !role.error && role.data === true; document.body.classList.toggle('ro', !canEdit);
-  const n = {}; for (const r of data) n[r.id] = rowToHorse(r); H = n; mode = 'sb'; setSync(true, 'Gedeeld'); renderAll();
+  const n = {}; for (const r of data) n[r.id] = rowToHorse(r); H = n; mode = 'sb'; setSync(true, 'Gedeeld'); setAcct(); renderAll();
   if (!canEdit && sbAuthed) toast(L('Je kunt alleen kijken. Wijzigen kan alleen een beheerder.'), false);
   if (!data.length && canEdit) openSheet(`<h3>${L('Database is nog leeg')}</h3><div class="sub">${L('Laad eenmalig de {c} paarden en stallen uit de spreadsheet.', {c: D.horses.length})}</div><div class="row"><button class="btn acc" id="seedgo">${L('Startgegevens laden')}</button></div>`), $('seedgo').onclick = async () => {
     $('seedgo').disabled = true; $('seedgo').textContent = L('Bezig…');
@@ -386,17 +396,24 @@ async function sbStart() {
   sb.channel('horses-live').on('postgres_changes', {event: '*', schema: 'public', table: 'horses'}, p => {
     if (p.eventType === 'DELETE') { delete H[p.old.id]; } else if (p.new && p.new.id) { H[p.new.id] = rowToHorse(p.new); }
     renderAll(); if (sheetFor && H[sheetFor] && !document.querySelector('#edf')) { const k = $('sheet').scrollTop; openHorse(sheetFor); $('sheet').scrollTop = k; }
-  }).subscribe(s => setSync(s === 'SUBSCRIBED', s === 'SUBSCRIBED' ? (canEdit ? 'Gedeeld' : sbAuthed ? 'Alleen kijken' : 'Inloggen') : 'Verbinden…'));
+  }).subscribe(s => setSync(s === 'SUBSCRIBED', s === 'SUBSCRIBED' ? (canEdit ? 'Gedeeld' : 'Alleen kijken') : 'Verbinden…'));
 }
 function loginForm(msg) {
-  openSheet(`<h3>${L('Inloggen')}</h3><div class="sub">${L('Log één keer in op dit toestel om de stal te bekijken en te wijzigen.')}</div>
+  openSheet(`<h3>${L('Inloggen')}</h3><div class="sub">${L('Log in met het e-mailadres en wachtwoord die je van de beheerder hebt gekregen. Je blijft op dit toestel ingelogd.')}</div>
     <form class="ed" id="lf"><label for="l-mail">${L('E-mail')}</label><input id="l-mail" type="email" autocomplete="username" required>
     <label for="l-pw">${L('Wachtwoord')}</label><input id="l-pw" type="password" autocomplete="current-password" required>
     ${msg ? `<p class="note" style="color:#c0392b">${esc(msg)}</p>` : ''}
-    <div class="row"><button class="btn pri" type="submit">${L('Inloggen')}</button></div></form>`);
+    <div class="row"><button class="btn pri" type="submit">${L('Inloggen')}</button><button class="btn" type="button" data-a="close">${L('Annuleer')}</button></div>
+    <p class="note">${L('Geen account? Vraag de beheerder om een login. Kijken kan ook zonder in te loggen.')}</p></form>`);
   $('lf').addEventListener('submit', async e => { e.preventDefault(); const {error} = await sb.auth.signInWithPassword({email: $('l-mail').value.trim(), password: $('l-pw').value}); if (error) return loginForm(L('Inloggen mislukt: controleer e-mail en wachtwoord.')); closeSheet(); sbStart(); });
 }
 $('sync').addEventListener('click', () => { if (mode === 'sb' && !sbAuthed) loginForm(); });
+async function openAccount() {
+  const u = (await sb.auth.getUser()).data.user;
+  openSheet(`<h3>${L('Account')}</h3><div class="sub">${esc(L('Ingelogd als {e}', {e: u ? u.email : ''}))}</div>
+    <p class="note">${canEdit ? L('Je mag paarden verplaatsen, bewerken en foto\'s toevoegen.') : L('Je kunt alleen kijken. Wijzigen kan alleen een beheerder.')}</p>
+    <div class="row"><button class="btn" data-a="logout">${L('Uitloggen')}</button><button class="btn" data-a="close">${L('Sluiten')}</button></div>`);
+}
 window.stalLogout = async () => { if (sb) { await sb.auth.signOut(); location.reload(); } };
 if (CFG.url && CFG.key && window.supabase) {
   sb = window.supabase.createClient(CFG.url, CFG.key, {auth: {persistSession: true, autoRefreshToken: true}});

@@ -1,5 +1,6 @@
 const I18N = {
 es: {
+"Account":"Cuenta","Ingelogd als {e}":"Sesi\u00f3n iniciada como {e}","Sluiten":"Cerrar","Je mag paarden verplaatsen, bewerken en foto's toevoegen.":"Puedes mover y editar caballos y a\u00f1adir fotos.","Log in om dit paard te verplaatsen, te bewerken of een foto toe te voegen.":"Inicia sesi\u00f3n para mover o editar este caballo o a\u00f1adir una foto.","Geen account? Vraag de beheerder om een login. Kijken kan ook zonder in te loggen.":"\u00bfNo tienes cuenta? Pide un acceso al administrador. Para ver no hace falta iniciar sesi\u00f3n.","Log in met het e-mailadres en wachtwoord die je van de beheerder hebt gekregen. Je blijft op dit toestel ingelogd.":"Inicia sesi\u00f3n con el correo y la contrase\u00f1a que te dio el administrador. La sesi\u00f3n queda guardada en este dispositivo.",
 'Alleen kijken':'Solo ver','Je kunt alleen kijken. Wijzigen kan alleen een beheerder.':'Solo puedes ver. Solo un administrador puede hacer cambios.',
 'Onbekende plek':'Lugar desconocido','Geslacht':'Sexo','Type':'Tipo','Vachtkleur':'Capa','Benen':'Extremidades','Hoofd':'Cara','Kant manen':'Lado de la crin','Lichaam':'Cuerpo','Herkenning':'Para reconocerlo',
 'Merrie (femella)':'Hembra','Mannelijk (mascle)':'Macho','Rechts':'Derecha','Links':'Izquierda',
@@ -11,6 +12,7 @@ es: {
 'Plattegrond':'Plano','Stallen':'Boxes','Paarden':'Caballos','Ongedaan maken':'Deshacer','Inzoomen':'Acercar','Uitzoomen':'Alejar','Wissen':'Borrar','Taal':'Idioma'
 },
 ca: {
+"Account":"Compte","Ingelogd als {e}":"Sessi\u00f3 iniciada com a {e}","Sluiten":"Tancar","Je mag paarden verplaatsen, bewerken en foto's toevoegen.":"Pots moure i editar cavalls i afegir fotos.","Log in om dit paard te verplaatsen, te bewerken of een foto toe te voegen.":"Inicia sessi\u00f3 per moure o editar aquest cavall o afegir-hi una foto.","Geen account? Vraag de beheerder om een login. Kijken kan ook zonder in te loggen.":"No tens compte? Demana un acc\u00e9s a l'administrador. Per veure no cal iniciar sessi\u00f3.","Log in met het e-mailadres en wachtwoord die je van de beheerder hebt gekregen. Je blijft op dit toestel ingelogd.":"Inicia sessi\u00f3 amb el correu i la contrasenya que t'ha donat l'administrador. La sessi\u00f3 queda desada en aquest dispositiu.",
 'Alleen kijken':'Només veure','Je kunt alleen kijken. Wijzigen kan alleen een beheerder.':'Només pots veure. Només un administrador pot fer canvis.',
 'Onbekende plek':'Lloc desconegut','Geslacht':'Sexe','Type':'Tipus','Vachtkleur':'Capa','Benen':'Extremitats','Hoofd':'Cara','Kant manen':'Costat crinera','Lichaam':'Cos','Herkenning':'Per reconèixer-lo',
 'Merrie (femella)':'Femella','Mannelijk (mascle)':'Mascle','Rechts':'Dreta','Links':'Esquerra',
@@ -22,6 +24,7 @@ ca: {
 'Plattegrond':'Mapa','Stallen':'Quadres','Paarden':'Cavalls','Ongedaan maken':'Desfer','Inzoomen':'Apropar','Uitzoomen':'Allunyar','Wissen':'Esborrar','Taal':'Idioma'
 },
 en: {
+"Account":"Account","Ingelogd als {e}":"Logged in as {e}","Sluiten":"Close","Je mag paarden verplaatsen, bewerken en foto's toevoegen.":"You can move and edit horses and add photos.","Log in om dit paard te verplaatsen, te bewerken of een foto toe te voegen.":"Log in to move or edit this horse or add a photo.","Geen account? Vraag de beheerder om een login. Kijken kan ook zonder in te loggen.":"No account? Ask the administrator for a login. You can view without logging in.","Log in met het e-mailadres en wachtwoord die je van de beheerder hebt gekregen. Je blijft op dit toestel ingelogd.":"Log in with the email and password the administrator gave you. You stay logged in on this device.",
 'Alleen kijken':'View only','Je kunt alleen kijken. Wijzigen kan alleen een beheerder.':'You can only view. Only an administrator can make changes.',
 'Onbekende plek':'Unknown place','Geslacht':'Sex','Type':'Type','Vachtkleur':'Coat','Benen':'Legs','Hoofd':'Face','Kant manen':'Mane side','Lichaam':'Body','Herkenning':'How to recognise',
 'Merrie (femella)':'Mare','Mannelijk (mascle)':'Male','Rechts':'Right','Links':'Left',
