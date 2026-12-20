@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>Stalplattegrond manege</title>
+<meta name="claude:search" content="Mobiele stal-app voor een manege: een interactieve plattegrond met boxen en paddocks waarop je ziet welk paard waar staat. Je zoekt paarden op naam, bekijkt kenmerken, voegt per paard een foto toe en verplaatst of ruilt paarden met één of twee tikken. Lijkt op een stalbeheer- of boxenplan-app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121513);--ink:light-dark(#1b211d,#e9ede9);--mute:light-dark(#5d675f,#a3ada5);--line:light-dark(#e2e6e2,#2a302c);--card:light-dark(#f4f6f3,#1b201d);--brand:#24402f;--brand2:light-dark(#24402f,#9fd1ae);--acc:#e8772e;--map:#f7f5ef}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Figtree,system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+header{background:var(--brand);color:#fff;padding:calc(8px + env(safe-area-inset-top)) 12px 10px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;flex:none;z-index:5}
+header h1{margin:0;font-size:20px;font-weight:800;letter-spacing:-.01em;line-height:1.05}
+header h1 small{display:block;font-size:12px;font-weight:500;opacity:.75}
+.sbox{position:relative}
+.sbox input{width:100%;height:44px;border-radius:22px;border:0;padding:0 40px 0 16px;font:16px Figtree,system-ui,sans-serif;background:#fff;color:#1b211d}
+.sbox .x{position:absolute;right:4px;top:4px;width:36px;height:36px;border-radius:18px;color:#5d675f;font-size:20px;display:none}
+.sbox.on .x{display:block}
+.hr{display:flex;align-items:center;gap:8px}
+.lang{height:36px;min-width:44px;padding:0 10px;border-radius:18px;background:rgba(255,255,255,.16);color:#fff;font-weight:800;font-size:13px}
+@media(max-width:520px){#sync span{display:none}}
+#sync{font-size:12px;opacity:.85;white-space:nowrap;display:flex;align-items:center;gap:6px}
+#sync i{width:9px;height:9px;border-radius:50%;background:#f2c14e;display:inline-block}
+#sync.ok i{background:#7fe0a0}
+main{flex:1;position:relative;overflow:hidden}
+.view{position:absolute;inset:0;display:none;flex-direction:column}
+.view.on{display:flex}
+nav.tabs{flex:none;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);background:var(--bg);padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs button{height:56px;font-weight:600;font-size:15px;color:var(--mute);border-top:3px solid transparent}
+nav.tabs button.on{color:var(--brand2);border-top-color:var(--acc)}
+.zones{display:flex;gap:8px;overflow-x:auto;padding:8px 12px;flex:none;border-bottom:1px solid var(--line);scrollbar-width:none}
+.zones button{flex:none;height:36px;padding:0 14px;border-radius:18px;background:var(--card);font-size:14px;font-weight:600;display:flex;align-items:center;gap:7px}
+.zones button i{width:12px;height:12px;border-radius:3px;display:inline-block}
+#vp{flex:1;overflow:auto;position:relative;background:var(--map);touch-action:pan-x pan-y;overscroll-behavior:contain}
+#mapin{position:relative}
+#canvas{position:absolute;left:0;top:0;transform-origin:0 0;color:#1b211d}
+.st{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;font-weight:600;color:#6f6a5c;border:1px solid #d8d2c2;background:#fffdf7;padding:2px;overflow:hidden;line-height:1.1;text-transform:none}
+.st.pista{background:#efe6d2;border-color:#d9ccae;font-size:20px;font-weight:800;color:#a2916b;letter-spacing:.02em}
+.st.oval{border-radius:50%;background:#e8efe0;border-color:#c7d4b8}
+.st.road{background:#cfcac0;border:0}
+.st.hdr{font-size:12px;font-weight:800;color:#24402f;border:0;background:transparent;z-index:1}
+.pl{position:absolute;border:1.5px solid rgba(36,64,47,.35);border-radius:4px;padding:2px 2px 2px 2px;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:2px;overflow:hidden;cursor:pointer}
+.pl .no{position:absolute;left:1px;top:0;font-size:8px;font-weight:700;color:rgba(27,33,29,.55);pointer-events:none}
+.pl.empty{background-image:repeating-linear-gradient(135deg,transparent 0 5px,rgba(255,255,255,.45) 5px 9px)}
+.hc{display:inline-flex;align-items:center;gap:2px;max-width:100%;background:rgba(255,255,255,.88);border-radius:7px;padding:0 4px;font-size:9.5px;font-weight:700;line-height:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#1b211d;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.hc img{width:13px;height:13px;border-radius:50%;object-fit:cover;flex:none;margin-left:-3px}
+.hc.hit,.prow .hc.hit{background:var(--acc);color:#fff}
+.pl.hit{box-shadow:0 0 0 3px var(--acc)}
+.hc.flash{animation:fl 1.4s ease 2}
+@keyframes fl{0%,100%{box-shadow:0 0 0 0 rgba(232,119,46,0)}50%{box-shadow:0 0 0 6px rgba(232,119,46,.85);background:var(--acc);color:#fff}}
+body.pick .pl{border-color:var(--acc);border-style:dashed}
+body.pick .hc.src{background:var(--acc);color:#fff}
+.zoom{position:absolute;right:12px;bottom:14px;display:flex;flex-direction:column;gap:8px;z-index:3}
+.zoom button{width:46px;height:46px;border-radius:23px;background:var(--bg);box-shadow:0 2px 8px rgba(0,0,0,.25);font-size:22px;font-weight:700}
+.list{flex:1;overflow:auto;padding:4px 12px 90px}
+.list h2{font-size:15px;margin:18px 0 6px;display:flex;align-items:center;gap:8px}
+.list h2 i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.prow{display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px;align-items:center;padding:8px 6px;border-bottom:1px solid var(--line);min-height:48px;cursor:pointer;border-radius:8px}
+.prow b{font-size:14px}
+.prow .chips{display:flex;flex-wrap:wrap;gap:5px}
+.prow .hc{font-size:14px;line-height:30px;padding:0 12px;border-radius:15px;background:var(--card);color:var(--ink)}
+.prow .em{color:var(--mute);font-size:14px}
+body.pick .prow{outline:2px dashed var(--acc);outline-offset:-2px;margin:3px 0}
+.hrow{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 4px;border-bottom:1px solid var(--line);cursor:pointer;width:100%;text-align:left}
+.av{width:52px;height:52px;border-radius:12px;background:var(--card);object-fit:cover;display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--mute);font-size:18px;overflow:hidden}
+.av img{width:100%;height:100%;object-fit:cover}
+.hrow .nm{font-weight:700;font-size:16px}
+.hrow .lc{font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hrow .go{font-size:13px;font-weight:700;color:var(--brand2);padding:0 6px}
+.sres{position:absolute;inset:0;background:var(--bg);z-index:8;overflow:auto;padding:4px 12px 40px;display:none}
+.sres.on{display:block}
+.sres p{color:var(--mute);font-size:14px}
+.btn{height:46px;padding:0 18px;border-radius:12px;font-weight:700;font-size:15px;background:var(--card);display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn.pri{background:var(--brand);color:#fff}
+.btn.acc{background:var(--acc);color:#fff}
+.btn.sm{height:38px;padding:0 12px;font-size:14px;border-radius:10px}
+.btn.del{color:#c0392b}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:20;display:none}
+.scrim.on{display:block}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-height:90vh;overflow:auto;background:var(--bg);border-radius:18px 18px 0 0;z-index:21;transform:translateY(105%);transition:transform .22s ease;padding:8px 16px calc(20px + env(safe-area-inset-bottom));max-width:640px;margin:0 auto;box-shadow:0 -6px 24px rgba(0,0,0,.2)}
+.sheet.on{transform:none}
+.grab{width:44px;height:5px;border-radius:3px;background:var(--line);margin:2px auto 10px}
+.sheet h3{font-size:28px;line-height:1.05;margin:4px 0 2px;font-weight:800}
+.sheet .sub{color:var(--mute);font-size:14px;margin-bottom:12px}
+.photo{width:100%;aspect-ratio:4/3;border-radius:14px;background:var(--card);overflow:hidden;display:flex;align-items:center;justify-content:center;position:relative}
+.photo.none{aspect-ratio:16/7}
+.photo img{width:100%;height:100%;object-fit:cover}
+.photo .ph{color:var(--mute);font-weight:600;text-align:center;padding:20px}
+.photo label{position:absolute;right:10px;bottom:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.row .btn{flex:1 1 140px}
+.locs{margin:6px 0 4px}
+.loc{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+.loc i{width:12px;height:12px;border-radius:3px;flex:none}
+.loc span{flex:1;font-weight:600}
+dl{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:6px 12px;margin:14px 0;font-size:15px}
+dt{color:var(--mute)}dd{margin:0}
+.ed label{display:block;font-size:13px;color:var(--mute);margin:10px 0 3px}
+.ed input,.ed textarea,.ed select{width:100%;font:16px Figtree,system-ui,sans-serif;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.banner{position:fixed;left:10px;right:10px;bottom:calc(66px + env(safe-area-inset-bottom));z-index:15;background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 10px 10px 14px;display:none;align-items:center;gap:10px;box-shadow:0 4px 16px rgba(0,0,0,.3);max-width:620px;margin:0 auto}
+.banner.on{display:flex}
+.banner p{margin:0;flex:1;font-size:14px;line-height:1.3}
+.banner .btn{height:40px;background:rgba(127,127,127,.25);color:inherit}
+.toast{position:fixed;left:10px;right:10px;top:calc(76px + env(safe-area-inset-top));z-index:30;background:var(--brand);color:#fff;border-radius:14px;padding:8px 8px 8px 14px;display:none;align-items:center;gap:10px;max-width:520px;margin:0 auto;box-shadow:0 4px 16px rgba(0,0,0,.3)}
+.toast.on{display:flex}
+.toast p{margin:0;flex:1;font-size:14px}
+.toast .btn{height:38px;background:rgba(255,255,255,.18);color:#fff}
+.note{font-size:13px;color:var(--mute);margin:10px 0}
+.pickl{max-height:50vh;overflow:auto;margin-top:8px}
+@media(min-width:900px){.list{max-width:900px;margin:0 auto;width:100%}}
+@media(prefers-reduced-motion:reduce){.sheet{transition:none}.hc.flash{animation:none;background:var(--acc);color:#fff}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Les Tanques<small id="sub">Stal</small></h1>
+  <div class="sbox" id="sbox"><input id="q" type="text" inputmode="search" enterkeyhint="search" placeholder="Zoek paard…" autocomplete="off" aria-label="Zoek paard op naam"><button class="x" id="qx" aria-label="Wissen">×</button></div>
+  <div class="hr"><div id="sync"><i></i><span></span></div><button id="lang" class="lang">ES</button></div>
+</header>
+<main>
+  <div class="sres" id="sres"></div>
+  <section class="view on" id="v-map">
+    <div class="zones" id="zones"></div>
+    <div id="vp"><div id="mapin"><div id="canvas"></div></div></div>
+    <div class="zoom"><button id="zin" aria-label="Inzoomen">+</button><button id="zout" aria-label="Uitzoomen">−</button></div>
+  </section>
+  <section class="view" id="v-stal"><div class="list" id="stal"></div></section>
+  <section class="view" id="v-paard"><div class="list" id="list"></div></section>
+</main>
+<nav class="tabs" id="tabs"><button data-v="map" class="on">Plattegrond</button><button data-v="stal">Stallen</button><button data-v="paard">Paarden</button></nav>
+<div class="banner" id="banner"><p id="btext"></p><button class="btn" id="bcancel">Annuleer</button></div>
+<div class="toast" id="toast"><p id="ttext"></p><button class="btn" id="tundo">Ongedaan maken</button></div>
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="grab"></div><div id="sbody"></div></div>
+<input type="file" id="file" accept="image/*" hidden>
+<script src="config.js"></script>
+<script src="supabase.js"></script>
+<script>window.SEED={"W": 1990, "H": 2200, "groups": [{"id": "camp", "name": "Pàdocs Camp", "color": "#c9dcae"}, {"id": "vies", "name": "Sector Vies", "color": "#f6c9a6"}, {"id": "nau", "name": "Quadres nau", "color": "#a9d6e5"}, {"id": "qcross", "name": "Quadres Cross", "color": "#a9d6e5"}, {"id": "ponis", "name": "Pàdocs Ponis", "color": "#cbbfe0"}, {"id": "sinia", "name": "Pàdocs Sínia", "color": "#eab4b4"}, {"id": "pati", "name": "Quadres pati", "color": "#f3c4f3"}, {"id": "pcross", "name": "Pàdocs Cross", "color": "#a6e0a6"}, {"id": "cross", "name": "Pàdocs Cross west", "color": "#a6e0a6"}, {"id": "escola", "name": "Pàdocs Escola", "color": "#f3ec9c"}], "places": [{"id": "camp-6", "g": "camp", "n": "6", "x": 499, "y": 38, "w": 56, "h": 43}, {"id": "camp-5", "g": "camp", "n": "5", "x": 499, "y": 81, "w": 56, "h": 200}, {"id": "camp-4", "g": "camp", "n": "4", "x": 499, "y": 281, "w": 56, "h": 164}, {"id": "camp-3", "g": "camp", "n": "3", "x": 499, "y": 445, "w": 56, "h": 40}, {"id": "camp-6b", "g": "camp", "n": "6b", "x": 555, "y": 38, "w": 55, "h": 43}, {"id": "camp-5b", "g": "camp", "n": "5b", "x": 555, "y": 81, "w": 55, "h": 200}, {"id": "camp-4b", "g": "camp", "n": "4b", "x": 555, "y": 281, "w": 55, "h": 92}, {"id": "camp-4c", "g": "camp", "n": "4c", "x": 555, "y": 373, "w": 55, "h": 72}, {"id": "camp-2", "g": "camp", "n": "2", "x": 555, "y": 445, "w": 28, "h": 40}, {"id": "camp-1", "g": "camp", "n": "1", "x": 583, "y": 445, "w": 27, "h": 40}, {"id": "vies-1", "g": "vies", "n": "1", "x": 758, "y": 81, "w": 68, "h": 20}, {"id": "vies-2", "g": "vies", "n": "2", "x": 758, "y": 101, "w": 68, "h": 48}, {"id": "vies-3", "g": "vies", "n": "3", "x": 758, "y": 149, "w": 68, "h": 20}, {"id": "vies-4", "g": "vies", "n": "4", "x": 758, "y": 169, "w": 68, "h": 32}, {"id": "vies-5", "g": "vies", "n": "5", "x": 758, "y": 201, "w": 68, "h": 20}, {"id": "vies-6", "g": "vies", "n": "6", "x": 758, "y": 221, "w": 68, "h": 20}, {"id": "vies-7", "g": "vies", "n": "7", "x": 758, "y": 241, "w": 68, "h": 20}, {"id": "vies-8", "g": "vies", "n": "8", "x": 758, "y": 261, "w": 68, "h": 20}, {"id": "vies-9", "g": "vies", "n": "9", "x": 758, "y": 281, "w": 68, "h": 20}, {"id": "vies-10", "g": "vies", "n": "10", "x": 758, "y": 301, "w": 68, "h": 20}, {"id": "vies-11", "g": "vies", "n": "11", "x": 758, "y": 321, "w": 68, "h": 32}, {"id": "vies-12", "g": "vies", "n": "12", "x": 758, "y": 353, "w": 68, "h": 20}, {"id": "vies-13", "g": "vies", "n": "13", "x": 758, "y": 373, "w": 68, "h": 32}, {"id": "vies-14", "g": "vies", "n": "14", "x": 758, "y": 405, "w": 68, "h": 20}, {"id": "vies-15", "g": "vies", "n": "15", "x": 758, "y": 425, "w": 68, "h": 20}, {"id": "vies-16", "g": "vies", "n": "16", "x": 758, "y": 445, "w": 68, "h": 20}, {"id": "vies-17", "g": "vies", "n": "17", "x": 758, "y": 465, "w": 68, "h": 20}, {"id": "vies-18", "g": "vies", "n": "18", "x": 758, "y": 485, "w": 68, "h": 32}, {"id": "vies-19", "g": "vies", "n": "19", "x": 758, "y": 517, "w": 68, "h": 20}, {"id": "vies-20", "g": "vies", "n": "20", "x": 758, "y": 537, "w": 68, "h": 20}, {"id": "nau-1", "g": "nau", "n": "1", "x": 1728, "y": 517, "w": 89, "h": 40}, {"id": "nau-11", "g": "nau", "n": "11", "x": 1817, "y": 517, "w": 92, "h": 40}, {"id": "nau-2", "g": "nau", "n": "2", "x": 1728, "y": 557, "w": 89, "h": 40}, {"id": "nau-12", "g": "nau", "n": "12", "x": 1817, "y": 557, "w": 92, "h": 40}, {"id": "nau-3", "g": "nau", "n": "3", "x": 1728, "y": 597, "w": 89, "h": 40}, {"id": "nau-13", "g": "nau", "n": "13", "x": 1817, "y": 597, "w": 92, "h": 40}, {"id": "nau-4", "g": "nau", "n": "4", "x": 1728, "y": 637, "w": 89, "h": 40}, {"id": "nau-14", "g": "nau", "n": "14", "x": 1817, "y": 637, "w": 92, "h": 40}, {"id": "nau-5", "g": "nau", "n": "5", "x": 1728, "y": 677, "w": 89, "h": 40}, {"id": "nau-15", "g": "nau", "n": "15", "x": 1817, "y": 677, "w": 92, "h": 40}, {"id": "nau-6", "g": "nau", "n": "6", "x": 1728, "y": 717, "w": 89, "h": 40}, {"id": "nau-16", "g": "nau", "n": "16", "x": 1817, "y": 717, "w": 92, "h": 40}, {"id": "nau-7", "g": "nau", "n": "7", "x": 1728, "y": 757, "w": 89, "h": 40}, {"id": "nau-17", "g": "nau", "n": "17", "x": 1817, "y": 757, "w": 92, "h": 40}, {"id": "nau-8", "g": "nau", "n": "8", "x": 1728, "y": 797, "w": 89, "h": 40}, {"id": "nau-18", "g": "nau", "n": "18", "x": 1817, "y": 797, "w": 92, "h": 40}, {"id": "nau-9", "g": "nau", "n": "9", "x": 1728, "y": 837, "w": 89, "h": 40}, {"id": "nau-19", "g": "nau", "n": "19", "x": 1817, "y": 837, "w": 92, "h": 40}, {"id": "nau-10", "g": "nau", "n": "10", "x": 1728, "y": 877, "w": 89, "h": 39}, {"id": "nau-20", "g": "nau", "n": "20", "x": 1817, "y": 877, "w": 92, "h": 39}, {"id": "qcross-1", "g": "qcross", "n": "1", "x": 430, "y": 777, "w": 56, "h": 40}, {"id": "qcross-2", "g": "qcross", "n": "2", "x": 430, "y": 817, "w": 56, "h": 40}, {"id": "qcross-3", "g": "qcross", "n": "3", "x": 430, "y": 857, "w": 56, "h": 40}, {"id": "qcross-4", "g": "qcross", "n": "4", "x": 430, "y": 897, "w": 56, "h": 39}, {"id": "qcross-5", "g": "qcross", "n": "5", "x": 430, "y": 936, "w": 56, "h": 40}, {"id": "qcross-6", "g": "qcross", "n": "6", "x": 430, "y": 976, "w": 56, "h": 40}, {"id": "qcross-7", "g": "qcross", "n": "7", "x": 430, "y": 1016, "w": 56, "h": 40}, {"id": "qcross-8", "g": "qcross", "n": "8", "x": 430, "y": 1056, "w": 56, "h": 40}, {"id": "qcross-9", "g": "qcross", "n": "9", "x": 430, "y": 1096, "w": 56, "h": 60}, {"id": "qcross-10", "g": "qcross", "n": "10", "x": 430, "y": 1156, "w": 56, "h": 52}, {"id": "qcross-11", "g": "qcross", "n": "11", "x": 430, "y": 1248, "w": 56, "h": 40, "note": "Paridera"}, {"id": "ponis-1", "g": "ponis", "n": "1", "x": 1281, "y": 677, "w": 279, "h": 80}, {"id": "ponis-2", "g": "ponis", "n": "2", "x": 1281, "y": 757, "w": 146, "h": 80}, {"id": "ponis-3", "g": "ponis", "n": "3", "x": 1281, "y": 837, "w": 146, "h": 79}, {"id": "ponis-4", "g": "ponis", "n": "4", "x": 1281, "y": 916, "w": 146, "h": 80}, {"id": "ponis-5", "g": "ponis", "n": "5", "x": 1427, "y": 757, "w": 133, "h": 80}, {"id": "ponis-6", "g": "ponis", "n": "6", "x": 1427, "y": 837, "w": 133, "h": 79}, {"id": "ponis-7a", "g": "ponis", "n": "7a", "x": 1427, "y": 916, "w": 103, "h": 40}, {"id": "ponis-7b", "g": "ponis", "n": "7b", "x": 1427, "y": 956, "w": 133, "h": 40}, {"id": "sinia-1", "g": "sinia", "n": "1", "x": 1281, "y": 1208, "w": 46, "h": 20}, {"id": "sinia-2", "g": "sinia", "n": "2", "x": 1327, "y": 1208, "w": 100, "h": 40}, {"id": "sinia-4", "g": "sinia", "n": "4", "x": 1427, "y": 1208, "w": 51, "h": 40}, {"id": "sinia-5", "g": "sinia", "n": "5", "x": 1478, "y": 1208, "w": 52, "h": 40}, {"id": "sinia-5b", "g": "sinia", "n": "5b", "x": 1530, "y": 1208, "w": 30, "h": 80}, {"id": "sinia-6", "g": "sinia", "n": "6", "x": 1560, "y": 1208, "w": 60, "h": 80}, {"id": "sinia-7b", "g": "sinia", "n": "7b", "x": 1218, "y": 1248, "w": 60, "h": 40}, {"id": "sinia-7", "g": "sinia", "n": "7", "x": 1218, "y": 1288, "w": 63, "h": 152}, {"id": "sinia-8", "g": "sinia", "n": "8", "x": 1281, "y": 1288, "w": 46, "h": 152}, {"id": "sinia-9", "g": "sinia", "n": "9", "x": 1327, "y": 1248, "w": 51, "h": 192}, {"id": "sinia-10", "g": "sinia", "n": "10", "x": 1378, "y": 1248, "w": 49, "h": 192}, {"id": "sinia-11", "g": "sinia", "n": "11", "x": 1427, "y": 1248, "w": 51, "h": 192}, {"id": "sinia-12", "g": "sinia", "n": "12", "x": 1478, "y": 1248, "w": 52, "h": 192}, {"id": "sinia-13", "g": "sinia", "n": "13", "x": 1530, "y": 1380, "w": 30, "h": 60}, {"id": "sinia-14", "g": "sinia", "n": "14", "x": 1530, "y": 1320, "w": 30, "h": 60}, {"id": "pati-1", "g": "pati", "n": "1", "x": 1066, "y": 1248, "w": 62, "h": 20}, {"id": "pati-2", "g": "pati", "n": "2", "x": 1066, "y": 1268, "w": 62, "h": 20}, {"id": "pcross-1", "g": "pcross", "n": "1", "x": 474, "y": 1420, "w": 60, "h": 40}, {"id": "pcross-14", "g": "pcross", "n": "14", "x": 353, "y": 1420, "w": 77, "h": 40}, {"id": "pcross-2", "g": "pcross", "n": "2", "x": 474, "y": 1460, "w": 60, "h": 40}, {"id": "pcross-15", "g": "pcross", "n": "15", "x": 353, "y": 1460, "w": 77, "h": 40}, {"id": "pcross-3", "g": "pcross", "n": "3", "x": 474, "y": 1500, "w": 60, "h": 40}, {"id": "pcross-16", "g": "pcross", "n": "16", "x": 353, "y": 1500, "w": 77, "h": 40}, {"id": "pcross-4", "g": "pcross", "n": "4", "x": 474, "y": 1540, "w": 60, "h": 41}, {"id": "pcross-17", "g": "pcross", "n": "17", "x": 353, "y": 1540, "w": 77, "h": 41}, {"id": "pcross-5", "g": "pcross", "n": "5", "x": 474, "y": 1581, "w": 60, "h": 40}, {"id": "pcross-18", "g": "pcross", "n": "18", "x": 353, "y": 1581, "w": 77, "h": 40}, {"id": "pcross-6", "g": "pcross", "n": "6", "x": 474, "y": 1621, "w": 60, "h": 40}, {"id": "pcross-19", "g": "pcross", "n": "19", "x": 353, "y": 1621, "w": 77, "h": 40}, {"id": "pcross-7", "g": "pcross", "n": "7", "x": 474, "y": 1661, "w": 60, "h": 66}, {"id": "pcross-20", "g": "pcross", "n": "20", "x": 353, "y": 1661, "w": 77, "h": 40}, {"id": "pcross-21", "g": "pcross", "n": "21", "x": 353, "y": 1701, "w": 77, "h": 26}, {"id": "pcross-8", "g": "pcross", "n": "8", "x": 474, "y": 1727, "w": 60, "h": 77}, {"id": "pcross-22", "g": "pcross", "n": "22", "x": 353, "y": 1727, "w": 77, "h": 29}, {"id": "pcross-23", "g": "pcross", "n": "23", "x": 353, "y": 1756, "w": 77, "h": 48}, {"id": "pcross-9", "g": "pcross", "n": "9", "x": 474, "y": 1804, "w": 60, "h": 41}, {"id": "pcross-24", "g": "pcross", "n": "24", "x": 353, "y": 1804, "w": 77, "h": 41}, {"id": "pcross-10", "g": "pcross", "n": "10", "x": 474, "y": 1845, "w": 60, "h": 40}, {"id": "pcross-11", "g": "pcross", "n": "11", "x": 474, "y": 1885, "w": 60, "h": 40}, {"id": "pcross-12", "g": "pcross", "n": "12", "x": 474, "y": 1925, "w": 60, "h": 53}, {"id": "pcross-13", "g": "pcross", "n": "13", "x": 474, "y": 1978, "w": 60, "h": 40}, {"id": "cross-1", "g": "cross", "n": "1", "x": 135, "y": 1621, "w": 90, "h": 20}, {"id": "cross-2", "g": "cross", "n": "2", "x": 135, "y": 1641, "w": 90, "h": 20}, {"id": "cross-3", "g": "cross", "n": "3", "x": 135, "y": 1661, "w": 90, "h": 20}, {"id": "cross-4", "g": "cross", "n": "4", "x": 135, "y": 1701, "w": 90, "h": 26}, {"id": "cross-6", "g": "cross", "n": "6", "x": 135, "y": 1727, "w": 90, "h": 29}, {"id": "cross-7", "g": "cross", "n": "7", "x": 135, "y": 1756, "w": 90, "h": 48}, {"id": "cross-8", "g": "cross", "n": "8", "x": 135, "y": 1804, "w": 90, "h": 21}, {"id": "cross-9", "g": "cross", "n": "9", "x": 135, "y": 1825, "w": 90, "h": 20}, {"id": "cross-10", "g": "cross", "n": "10", "x": 135, "y": 1845, "w": 90, "h": 20}, {"id": "cross-11", "g": "cross", "n": "11", "x": 135, "y": 1865, "w": 90, "h": 20}, {"id": "cross-12", "g": "cross", "n": "12", "x": 135, "y": 1885, "w": 90, "h": 20}, {"id": "cross-13", "g": "cross", "n": "13", "x": 135, "y": 1905, "w": 90, "h": 20}, {"id": "cross-14", "g": "cross", "n": "14", "x": 135, "y": 1925, "w": 90, "h": 33}, {"id": "cross-15", "g": "cross", "n": "15", "x": 135, "y": 1958, "w": 90, "h": 20}, {"id": "cross-16", "g": "cross", "n": "16", "x": 135, "y": 1978, "w": 90, "h": 20}, {"id": "cross-17", "g": "cross", "n": "17", "x": 135, "y": 1998, "w": 90, "h": 20}, {"id": "cross-18", "g": "cross", "n": "18", "x": 135, "y": 2018, "w": 90, "h": 36}, {"id": "cross-19", "g": "cross", "n": "19", "x": 135, "y": 2054, "w": 90, "h": 39}, {"id": "escola-a1", "g": "escola", "n": "A1", "x": 1012, "y": 1825, "w": 116, "h": 40}, {"id": "escola-a2", "g": "escola", "n": "A2", "x": 1012, "y": 1865, "w": 116, "h": 40}, {"id": "escola-a3", "g": "escola", "n": "A3", "x": 1012, "y": 1905, "w": 116, "h": 53}, {"id": "escola-a4", "g": "escola", "n": "A4", "x": 1012, "y": 1958, "w": 116, "h": 40}, {"id": "escola-a5", "g": "escola", "n": "A5", "x": 1012, "y": 1998, "w": 116, "h": 56}, {"id": "escola-a6", "g": "escola", "n": "A6", "x": 1012, "y": 2054, "w": 116, "h": 59}, {"id": "escola-a7", "g": "escola", "n": "A7", "x": 1012, "y": 2113, "w": 116, "h": 40}, {"id": "escola-b1", "g": "escola", "n": "B1", "x": 1218, "y": 1661, "w": 63, "h": 40}, {"id": "escola-b2", "g": "escola", "n": "B2", "x": 1218, "y": 1701, "w": 63, "h": 26}, {"id": "escola-b3", "g": "escola", "n": "B3", "x": 1218, "y": 1727, "w": 63, "h": 77}, {"id": "escola-b4", "g": "escola", "n": "B4", "x": 1218, "y": 1804, "w": 63, "h": 41}, {"id": "escola-b5", "g": "escola", "n": "B5", "x": 1218, "y": 1845, "w": 63, "h": 40}, {"id": "escola-b6", "g": "escola", "n": "B6", "x": 1218, "y": 1885, "w": 63, "h": 20}, {"id": "escola-b7", "g": "escola", "n": "B7", "x": 1218, "y": 1905, "w": 63, "h": 53}, {"id": "escola-b8", "g": "escola", "n": "B8", "x": 1218, "y": 1958, "w": 63, "h": 40}, {"id": "escola-b9", "g": "escola", "n": "B9", "x": 1218, "y": 1998, "w": 63, "h": 56}, {"id": "escola-b10", "g": "escola", "n": "B10", "x": 1218, "y": 2054, "w": 63, "h": 59}, {"id": "escola-b11", "g": "escola", "n": "B11", "x": 1218, "y": 2113, "w": 63, "h": 40}], "structs": [{"x": 499, "y": 0, "w": 111, "h": 38, "t": "Pàdocs Camp", "k": "hdr", "bg": "234,241,221"}, {"x": 758, "y": 38, "w": 68, "h": 43, "t": "Sector Vies", "k": "hdr", "bg": "253,233,217"}, {"x": 430, "y": 81, "w": 44, "h": 88, "t": "Aula 4", "k": "bld", "bg": ""}, {"x": 430, "y": 169, "w": 44, "h": 72, "t": "Aula 3", "k": "bld", "bg": ""}, {"x": 430, "y": 241, "w": 44, "h": 60, "t": "Aula 2", "k": "bld", "bg": ""}, {"x": 430, "y": 301, "w": 44, "h": 72, "t": "Aula 1", "k": "bld", "bg": ""}, {"x": 430, "y": 373, "w": 44, "h": 52, "t": "Magatzem", "k": "bld", "bg": ""}, {"x": 45, "y": 445, "w": 441, "h": 292, "t": "PISTA SALT", "k": "pista", "bg": ""}, {"x": 1728, "y": 485, "w": 181, "h": 32, "t": "Quadres nau", "k": "hdr", "bg": "218,238,243"}, {"x": 1281, "y": 637, "w": 279, "h": 40, "t": "Pàdocs Ponis", "k": "hdr", "bg": "229,223,236"}, {"x": 430, "y": 757, "w": 86, "h": 20, "t": "Quadres Cross", "k": "hdr", "bg": "218,238,243"}, {"x": 929, "y": 817, "w": 83, "h": 1336, "t": "", "k": "road", "bg": "191,191,191"}, {"x": 1012, "y": 817, "w": 54, "h": 60, "t": "", "k": "bld", "bg": "229,223,236"}, {"x": 1066, "y": 817, "w": 62, "h": 60, "t": "CORRAL", "k": "bld", "bg": ""}, {"x": 1045, "y": 916, "w": 32, "h": 80, "t": "PISCINA", "k": "bld", "bg": "159,197,232"}, {"x": 1728, "y": 996, "w": 89, "h": 120, "t": "FORRATGE", "k": "bld", "bg": "255,242,204"}, {"x": 1817, "y": 996, "w": 92, "h": 120, "t": "FEMER", "k": "bld", "bg": "208,183,106"}, {"x": 1045, "y": 1016, "w": 83, "h": 80, "t": "CASA ANNA", "k": "bld", "bg": ""}, {"x": 1281, "y": 1016, "w": 279, "h": 100, "t": "PISTA PONIS", "k": "pista", "bg": ""}, {"x": 1650, "y": 1016, "w": 60, "h": 80, "t": "AULA / BIBLIOTECA", "k": "bld", "bg": ""}, {"x": 1012, "y": 1096, "w": 33, "h": 40, "t": "MAGATZEM", "k": "bld", "bg": ""}, {"x": 1045, "y": 1096, "w": 83, "h": 92, "t": "AULA / LAVORATORI", "k": "bld", "bg": ""}, {"x": 1012, "y": 1136, "w": 33, "h": 52, "t": "MAGATZEM", "k": "bld", "bg": ""}, {"x": 1728, "y": 1136, "w": 181, "h": 52, "t": "VIRUTA", "k": "bld", "bg": "237,230,215"}, {"x": 1427, "y": 1156, "w": 51, "h": 32, "t": "Pàrking", "k": "bld", "bg": ""}, {"x": 430, "y": 1208, "w": 56, "h": 40, "t": "GUADARNES", "k": "bld", "bg": "218,238,243"}, {"x": 1012, "y": 1208, "w": 33, "h": 172, "t": "Pati", "k": "bld", "bg": ""}, {"x": 1066, "y": 1208, "w": 62, "h": 40, "t": "Guadarnés", "k": "bld", "bg": "204,204,204"}, {"x": 1128, "y": 1208, "w": 30, "h": 132, "t": "Quadres pati", "k": "hdr", "bg": "255,231,255"}, {"x": 353, "y": 1248, "w": 77, "h": 40, "t": "MAGATZEM FERRADORS", "k": "bld", "bg": ""}, {"x": 1066, "y": 1288, "w": 62, "h": 32, "t": "SECRETARIA", "k": "bld", "bg": "244,204,204"}, {"x": 1530, "y": 1288, "w": 60, "h": 32, "t": "Pàdocs Sínia", "k": "hdr", "bg": "242,219,219"}, {"x": 1066, "y": 1320, "w": 62, "h": 20, "t": "DIRECCIÓ", "k": "bld", "bg": "244,204,204"}, {"x": 1066, "y": 1340, "w": 62, "h": 40, "t": "WC", "k": "bld", "bg": ""}, {"x": 474, "y": 1380, "w": 60, "h": 40, "t": "Pàdocs Cross", "k": "hdr", "bg": "172,243,172"}, {"x": 1012, "y": 1380, "w": 116, "h": 160, "t": "ZONA PREPARACIÓ TAES", "k": "bld", "bg": ""}, {"x": 1218, "y": 1460, "w": 599, "h": 181, "t": "PISTA POLTRES", "k": "pista", "bg": ""}, {"x": 1045, "y": 1540, "w": 83, "h": 41, "t": "AULA 5", "k": "bld", "bg": ""}, {"x": 180, "y": 1561, "w": 109, "h": 60, "t": "CROSS", "k": "pista", "bg": ""}, {"x": 1045, "y": 1581, "w": 83, "h": 40, "t": "VESTIDORS", "k": "bld", "bg": ""}, {"x": 1045, "y": 1621, "w": 83, "h": 40, "t": "SALA PROFES", "k": "bld", "bg": "244,204,204"}, {"x": 1281, "y": 1661, "w": 536, "h": 492, "t": "PISTA DOMA", "k": "pista", "bg": ""}, {"x": 1012, "y": 1681, "w": 54, "h": 144, "t": "ZONA PREPARAR ESCOLA", "k": "bld", "bg": ""}, {"x": 1066, "y": 1701, "w": 62, "h": 124, "t": "GUADARNES", "k": "bld", "bg": ""}, {"x": 262, "y": 898, "w": 150, "h": 142, "t": "Futura potrera ovalada", "k": "oval", "bg": ""}, {"x": 1735, "y": 1205, "w": 96, "h": 96, "t": "Potrera", "k": "oval", "bg": ""}, {"x": 1735, "y": 1335, "w": 96, "h": 96, "t": "Sínia", "k": "oval", "bg": ""}], "horses": [{"id": "xocolate", "name": "Xocolate", "locs": ["camp-6"]}, {"id": "cordobes", "name": "Cordobés", "locs": ["camp-6"]}, {"id": "respetada", "name": "Respetada", "locs": ["camp-5"]}, {"id": "onoka", "name": "Onoka", "locs": ["camp-5"]}, {"id": "golosa", "name": "Golosa", "locs": ["camp-5"]}, {"id": "olivo", "name": "Olivo", "locs": ["camp-5"]}, {"id": "bandida", "name": "Bandida", "locs": ["camp-5"]}, {"id": "lady", "name": "Lady", "locs": ["camp-4"], "t": {"sexe": "Femella", "tipus": "Poni D", "capa": "Castany fosc", "crin": "Esquerra", "cos": "remolí petit de cara", "extra": "és la més fosca"}}, {"id": "easy", "name": "Easy", "locs": ["camp-4"], "t": {"sexe": "Femella", "tipus": "Poni D", "capa": "Castany fosc"}}, {"id": "milley", "name": "Milley", "locs": ["camp-4"], "t": {"sexe": "Femella", "tipus": "Poni C", "capa": "Castany", "ext": "Calçat baix als peus", "cara": "Cordó llarg blanc", "crin": "Dreta", "cos": "Pèls blancs a la cara", "extra": "Única euga negra"}}, {"id": "sally", "name": "Sally", "locs": ["camp-4"], "t": {}}, {"id": "mickey", "name": "Mickey", "locs": ["camp-4"], "t": {"sexe": "Mascle", "tipus": "Poni C", "capa": "Tacat", "ext": "Petites taques negres a la zona de la corona.", "cara": "Nas marró amb pèls blancs per la zona de la muserola", "crin": "Dreta", "cos": "Crin blanca i negra. Capa negra i blanca", "extra": "El tacat blanc i negre més petit. Sense màscara"}}, {"id": "apple", "name": "Apple", "locs": ["camp-4"], "t": {"sexe": "Femella", "tipus": "Poni D", "capa": "Castany", "ext": "Extremitats negres", "cara": "Petita estrella blanca", "crin": "Esquerra", "cos": "L'estrella petita a la cara", "extra": "Dels 4 castanys: la que te la crin més llisa i llarga"}}, {"id": "cuca", "name": "Cuca", "locs": ["camp-4"], "t": {"sexe": "Femella", "tipus": "Poni D", "capa": "Tord rodat", "cara": "Taca de carn", "crin": "Dreta", "cos": "Genolls i colzes mes foscos", "extra": "Torda sense màscara"}}, {"id": "bamby", "name": "Bamby", "locs": ["camp-4"], "t": {"sexe": "Femella", "tipus": "Poni D", "capa": "Tacat", "ext": "Anterior E Calçat baix", "cara": "Cordó", "crin": "Dreta", "extra": "Porta màscara negra i es pio alatzà"}}, {"id": "mejico", "name": "Mèjico", "locs": ["camp-3"], "t": {"sexe": "Mascle", "tipus": "Poni D", "capa": "Alatzà", "ext": "anterior esquerra calçat alt, posterior esquerra calçat mitg", "cara": "llista fins al morro", "crin": "Dreta", "cos": "marca eugassada", "extra": "porta màscara"}}, {"id": "etiopia", "name": "Etiopia", "locs": ["camp-3"], "t": {"sexe": "Femella", "tipus": "Cavall/euga", "capa": "Castany", "cara": "Remolino en la frente", "crin": "Esquerra"}}, {"id": "pompom", "name": "Pompom", "locs": ["camp-6b"]}, {"id": "filou", "name": "Filou", "locs": ["camp-6b"]}, {"id": "zoe", "name": "Zoe", "locs": ["camp-6b"]}, {"id": "belinda", "name": "Belinda", "locs": ["camp-5b"], "t": {"sexe": "Femella", "tipus": "Poni D", "capa": "Alatzà", "ext": "posteriors calçat baix ma dreta i peu esquerre", "cara": "cordó", "crin": "Dreta", "cos": "accidental a la creu"}}, {"id": "hortensia", "name": "Hortensia", "locs": ["camp-5b"]}, {"id": "kas", "name": "Kas", "locs": ["camp-5b"], "t": {"sexe": "Mascle", "tipus": "Cavall/euga", "capa": "Bru", "crin": "Esquerra", "cos": "accidental al dorso", "extra": "cavall castany que está més gros"}}, {"id": "susa", "name": "Susa", "locs": ["camp-5b"], "t": {"sexe": "Femella", "tipus": "Poni C", "capa": "Alatzà", "ext": "Posteriors calçat mig, anteriors baix", "cara": "Cordó i taca d carn", "crin": "Esquerra", "cos": "accidentals als anteriors", "extra": "única altzana amb màscara i taca de carn"}}, {"id": "deseada", "name": "Deseada", "locs": ["camp-4b"], "t": {"sexe": "Femella", "tipus": "Cavall/euga", "capa": "Bayo", "ext": "Posterior dret calçat mitxa i posterior esquerre calçat curt", "cara": "Morro negre", "crin": "Dreta", "extra": "Es la que viu amb el ruc"}}, {"id": "blackberry", "name": "Blackberry", "locs": ["camp-4b"], "t": {"sexe": "Femella", "tipus": "Cavall/euga", "capa": "Negre"}}, {"id": "paloma", "name": "Paloma", "locs": ["camp-4b"], "t": {"sexe": "Femella", "tipus": "Cavall/euga", "capa": "Tord rodat"}}, {"id": "ru", "name": "Ru", "locs": ["camp-4b"], "t": {"sexe": "Femella", "tipus": "Cavall/euga", "capa": "Alatzà", "ext": "Calzar curt al posterior dret", "crin": "Esquerra", "extra": "Es la única baya"}}, {"id": "clover", "name": "Clover", "locs": ["camp-4c"], "t": {"sexe": "Mascle", "tipus": "Cavall/euga", "capa": "Castany fosc", "ext": "Anterior D calçat curt, posteriors calçat mitjà", "cara": "cordó fins al morro", "crin": "Dreta"}}, {"id": "tajo", "name": "Tajo", "locs": ["camp-2"], "t": {"sexe": "Mascle", "tipus": "Cavall/euga", "capa": "Tord rodat", "cara": "Remolino en la frente", "crin": "Dreta"}}, {"id": "nina", "name": "Nina", "locs": ["camp-1"], "t": {"sexe": "Femella", "tipus": "Poni C", "capa": "Castany", "ext": "posteriors corona", "cara": "cordó interrumput", "crin": "Dreta"}}, {"id": "spirit", "name": "Spirit", "locs": ["camp-1"], "t": {"sexe": "Mascle", "tipus": "Poni D", "capa": "Tord pigat", "crin": "Dreta"}}, {"id": "bombon-bonito", "name": "Bombón Bonito", "locs": ["vies-1", "nau-13"]}, {"id": "cooling-diamond", "name": "Cooling Diamond", "locs": ["vies-2", "nau-8"]}, {"id": "furia", "name": "Fúria", "locs": ["vies-3", "nau-9"], "t": {"sexe": "Mascle", "tipus": "Poni B", "capa": "Castany fosc", "ext": "No tiene calzado", "cara": "Nada", "crin": "Esquerra", "cos": "Manchas blancas pequeñitas"}}, {"id": "silvester", "name": "Silvester", "locs": ["vies-4", "nau-1"]}, {"id": "fandango", "name": "Fandango", "locs": ["vies-5", "nau-14"]}, {"id": "aura", "name": "Aura", "locs": ["vies-6", "nau-11"]}, {"id": "jazz", "name": "Jazz", "locs": ["vies-7", "nau-15"]}, {"id": "calamity", "name": "Calamity", "locs": ["vies-8", "nau-18"]}, {"id": "forex", "name": "Forex", "locs": ["vies-9", "nau-12"]}, {"id": "eka", "name": "Eka", "locs": ["vies-10", "nau-20"]}, {"id": "estrella", "name": "Estrella", "locs": ["vies-11", "nau-7"], "t": {"sexe": "Femella", "tipus": "Cavall/euga", "capa": "Bayo", "ext": "Calçat alt en el posterior dret", "crin": "Dreta"}}, {"id": "tempo", "name": "Tempo", "locs": ["vies-12", "nau-10"]}, {"id": "jaranero", "name": "Jaranero", "locs": ["vies-13", "nau-5"]}, {"id": "truco", "name": "Truco", "locs": ["vies-14", "nau-16"]}, {"id": "colette", "name": "Colette", "locs": ["vies-15", "nau-17"]}, {"id": "bala", "name": "Bala", "locs": ["vies-16", "nau-19"]}, {"id": "ariege", "name": "Ariège", "locs": ["vies-17", "nau-6"]}, {"id": "konqui-eiffel", "name": "Konqui Eiffel", "locs": ["vies-18", "nau-3"]}, {"id": "coachella", "name": "Coachella", "locs": ["vies-19", "nau-2"]}, {"id": "zariel", "name": "Zariel", "locs": ["vies-20", "nau-4"]}, {"id": "tequila", "name": "Tequila", "locs": ["qcross-1", "pcross-9"]}, {"id": "fireball", "name": "Fireball", "locs": ["qcross-2", "pcross-3"]}, {"id": "al-casino", "name": "Al Casino", "locs": ["qcross-3", "pcross-8"]}, {"id": "tres", "name": "Tres", "locs": ["qcross-4", "pcross-4"]}, {"id": "salinera", "name": "Salinera", "locs": ["qcross-5", "pcross-5"]}, {"id": "ragnar", "name": "Ragnar", "locs": ["qcross-6", "pcross-2"]}, {"id": "casadero", "name": "Casadero", "locs": ["qcross-7", "pcross-6"]}, {"id": "royal-romantic", "name": "Royal Romantic", "locs": ["qcross-8", "pcross-7"]}, {"id": "nadia", "name": "Nadia", "locs": ["qcross-9", "pcross-10"]}, {"id": "ares", "name": "Ares", "locs": ["qcross-10", "pcross-1"]}, {"id": "nico", "name": "Nico", "locs": ["ponis-1"]}, {"id": "bambino", "name": "Bambino", "locs": ["ponis-1"], "t": {"sexe": "Mascle", "tipus": "Poni B", "capa": "Castany fosc", "ext": "No tiene calzado", "cara": "Estrella", "crin": "Dreta"}}, {"id": "xispita", "name": "Xispita", "locs": ["ponis-1"], "t": {"sexe": "Femella", "tipus": "Poni B", "capa": "Castany fosc", "ext": "En las patas de atrás tiene calzado medio y en la pata I tiene calzado bajo", "cara": "Cordón", "crin": "Dreta"}}, {"id": "juls", "name": "Juls", "locs": ["ponis-1"], "t": {"sexe": "Femella", "tipus": "Poni B", "capa": "Castany fosc", "ext": "Tiene calzado medio en las patas de atrás", "cara": "Nada", "crin": "Dreta"}}, {"id": "dexter", "name": "Dexter", "locs": ["ponis-1"], "t": {"sexe": "Mascle", "tipus": "Poni B", "capa": "Tord rodat", "ext": "Res", "cara": "Res", "crin": "Dreta", "cos": "Res"}}, {"id": "gavanna", "name": "Gavanna", "locs": ["ponis-1"], "t": {"sexe": "Femella", "tipus": "Poni A", "capa": "Tord rodat", "ext": "Res", "cara": "Res", "crin": "Dreta", "cos": "Res"}}, {"id": "brigitte", "name": "Brigitte", "locs": ["ponis-1"], "t": {"sexe": "Femella", "tipus": "Poni A", "capa": "Tacat", "ext": "Cordons", "cara": "Res", "crin": "Dreta", "cos": "Res"}}, {"id": "turquesa", "name": "Turquesa", "locs": ["ponis-2"]}, {"id": "mulan", "name": "Mulan", "locs": ["ponis-2"]}, {"id": "chico", "name": "Chico", "locs": ["ponis-2"]}, {"id": "wendy", "name": "Wendy", "locs": ["ponis-3"], "t": {"sexe": "Femella", "tipus": "Poni C", "capa": "Palomí", "ext": "Calçat alt a les 4 extremitats", "cara": "careto", "crin": "Esquerra", "extra": "manta zebra antimosques"}}, {"id": "clau", "name": "Clau", "locs": ["ponis-3"], "t": {"sexe": "Femella", "tipus": "Cavall/euga", "capa": "Castany", "ext": "calcat en las patas traseras", "cara": "mancha en el morro", "crin": "Dreta", "cos": "zebrado"}}, {"id": "menagolan", "name": "Menagolan", "locs": ["ponis-3"]}, {"id": "liz", "name": "Liz", "locs": ["ponis-4"], "t": {"sexe": "Femella", "tipus": "Cavall/euga", "capa": "Ruà", "crin": "Dreta"}}, {"id": "kanto", "name": "Kanto", "locs": ["ponis-4"]}, {"id": "yowi", "name": "Yowi", "locs": ["ponis-4"]}, {"id": "calimero", "name": "Calimero", "locs": ["ponis-5"], "t": {"sexe": "Mascle", "tipus": "Cavall/euga", "capa": "Castany fosc"}}, {"id": "taranta", "name": "Taranta", "locs": ["ponis-5"]}, {"id": "taranta-2", "name": "Taranta 2", "locs": ["ponis-5"]}, {"id": "albita", "name": "Albita", "locs": ["ponis-5"]}, {"id": "urkay", "name": "Urkay", "locs": ["ponis-6"]}, {"id": "rony", "name": "Rony", "locs": ["ponis-6"]}, {"id": "thor", "name": "Thor", "locs": ["ponis-6"]}, {"id": "jax", "name": "Jax", "locs": ["ponis-7a"], "t": {"sexe": "Mascle", "capa": "Appalossa", "ext": "4 extremitats calçats", "cara": "Estrella llisa", "crin": "Dreta", "cos": "Taques amb puntests i una taca gran negre al costat dret"}}, {"id": "kalu", "name": "Kalu", "locs": ["ponis-7a"], "t": {"sexe": "Mascle", "tipus": "Poni A", "capa": "Appalossa", "ext": "2 anteriors calçado bajo", "cara": "Estrella i llista / 1 remolí", "crin": "Dreta", "extra": "Es un poni apalpase culo blanco"}}, {"id": "ferrari", "name": "Ferrari", "locs": ["ponis-7a"], "t": {"sexe": "Mascle", "capa": "Appalossa", "ext": "4 extremitats calçades", "cara": "Estrella llisa i un remoli", "crin": "Dreta", "cos": "Taques de puntets"}}, {"id": "ron", "name": "Ron", "locs": ["ponis-7b"], "t": {"sexe": "Mascle", "tipus": "Poni A", "capa": "Alatzà", "ext": "Mitjons", "cara": "Res", "crin": "Dreta", "cos": "Res"}}, {"id": "zafiro", "name": "Zafiro", "locs": ["ponis-7b"]}, {"id": "andy", "name": "Andy", "locs": ["ponis-7b"]}, {"id": "nuvol", "name": "Núvol", "locs": ["ponis-7b"], "t": {"sexe": "Mascle", "tipus": "Poni A", "capa": "Tord rodat", "ext": "No calçat", "cara": "No te res", "crin": "Dreta", "cos": "Tot blanquet"}}, {"id": "guindi", "name": "Guindi", "locs": ["ponis-7b"]}, {"id": "massiel", "name": "Massiel", "locs": ["ponis-7b"]}, {"id": "aramis", "name": "Aramis", "locs": ["sinia-2"], "t": {"sexe": "Mascle", "tipus": "Poni D", "capa": "Bayo", "ext": "calçat baix posteriors", "cara": "careto", "crin": "Dreta"}}, {"id": "halifax", "name": "Halifax", "locs": ["sinia-4"]}, {"id": "dorien", "name": "Dorien", "locs": ["sinia-5b"]}, {"id": "otto", "name": "Otto", "locs": ["sinia-6"], "t": {"sexe": "Mascle", "tipus": "Poni C", "capa": "Castany"}}, {"id": "morena", "name": "Morena", "locs": ["sinia-7"]}, {"id": "altair", "name": "Altair", "locs": ["sinia-7"]}, {"id": "rubia", "name": "Rubia", "locs": ["sinia-8"]}, {"id": "marwan", "name": "Marwan", "locs": ["sinia-8"]}, {"id": "eureka", "name": "Eureka", "locs": ["sinia-9"]}, {"id": "khaleesi", "name": "Khaleesi", "locs": ["sinia-10"]}, {"id": "barquito", "name": "Barquito", "locs": ["sinia-11"]}, {"id": "torera", "name": "Torera", "locs": ["sinia-12"]}, {"id": "brownie", "name": "Brownie", "locs": ["sinia-13"], "t": {"sexe": "Femella", "tipus": "Poni D", "capa": "Alatzà", "ext": "la parte tracera de la crin en blanca", "cara": "careta", "crin": "Dreta", "cos": "pequeño"}}, {"id": "fosc", "name": "Fosc", "locs": ["sinia-14"], "t": {"sexe": "Mascle", "tipus": "Cavall/euga", "capa": "Castany fosc", "ext": "calçat alt extremitat anterior esquerre", "cara": "remolí per sobre dels ulls", "crin": "Esquerra", "cos": "te alguna cana"}}, {"id": "midmoon", "name": "Midmoon", "locs": ["pcross-14"]}, {"id": "capuchino", "name": "Capuchino", "locs": ["pcross-15"], "t": {"sexe": "Mascle", "tipus": "Cavall/euga", "capa": "Castany", "ext": "posterior izquierdo calzado medio, anterior derecho corona y armiñons", "cara": "lucero", "crin": "Esquerra", "cos": "accidental zona grupa"}}, {"id": "olimpea", "name": "Olimpea", "locs": ["pcross-16"], "t": {"sexe": "Femella", "tipus": "Cavall/euga", "capa": "Tord rodat", "crin": "Esquerra", "extra": "única euga torda rodada"}}, {"id": "atlanta", "name": "Atlanta", "locs": ["pcross-17"]}, {"id": "chayanne", "name": "Chayanne", "locs": ["pcross-18"], "t": {"sexe": "Mascle", "tipus": "Cavall/euga", "capa": "Castany", "ext": "Anterior D i posteriors calçat mitjà", "cara": "careto", "crin": "Esquerra"}}, {"id": "lucas", "name": "Lucas", "locs": ["pcross-19"], "t": {"sexe": "Mascle", "tipus": "Cavall/euga", "capa": "Alatzà", "cara": "cordó", "crin": "Dreta"}}, {"id": "drum", "name": "Drum", "locs": ["pcross-19"], "t": {"sexe": "Mascle", "tipus": "Poni D", "capa": "Cremello", "crin": "Esquerra", "extra": "ulls blaus"}}, {"id": "clown", "name": "Clown", "locs": ["pcross-20"], "t": {"sexe": "Mascle", "tipus": "Cavall/euga", "capa": "Castany", "ext": "No en te", "cara": "Res", "crin": "Dreta", "extra": "Esta sol"}}, {"id": "moon", "name": "Moon", "locs": ["pcross-21"], "t": {"sexe": "Mascle", "tipus": "Poni D", "capa": "Castany", "ext": "calçat curt a l'extremitat posterior dreta, corona a la dreta anterior i calçat mig a la dreta anterior"}}, {"id": "buleria", "name": "Bulería", "locs": ["pcross-22"]}, {"id": "dilaila", "name": "Dilaila", "locs": ["pcross-23"], "t": {"sexe": "Femella", "tipus": "Poni C", "capa": "Tord rodat", "ext": "calzado de los posteriores alto", "cara": "marca de carne en el morro", "crin": "Dreta", "cos": "petita i prima", "extra": "es la única torda"}}, {"id": "goreti", "name": "Goreti", "locs": ["pcross-23"], "t": {"sexe": "Femella", "tipus": "Poni C", "capa": "Castany fosc", "ext": "Calçats mitjans als dos posteriors", "cara": "lucero", "crin": "Dreta", "cos": "petita i grasoneta", "extra": "es la única castaña"}}, {"id": "remoli", "name": "Remolí", "locs": ["pcross-24"], "t": {"sexe": "Mascle", "tipus": "Cavall/euga", "capa": "Tord pigat"}}, {"id": "tornado", "name": "Tornado", "locs": ["pcross-24"], "t": {"sexe": "Mascle", "tipus": "Cavall/euga", "crin": "Dreta"}}, {"id": "cayetano", "name": "Cayetano", "locs": ["pcross-11"]}, {"id": "piki", "name": "Piki", "locs": ["pcross-12"]}, {"id": "lendel", "name": "Lendel", "locs": ["cross-1"]}, {"id": "far", "name": "Far", "locs": ["cross-1"]}, {"id": "zus", "name": "Zus", "locs": ["cross-3"]}, {"id": "sereia", "name": "Sereia", "locs": ["cross-4"]}, {"id": "little", "name": "Little", "locs": ["cross-7"], "t": {"sexe": "Femella", "tipus": "Cavall/euga", "capa": "Castany fosc", "ext": "posterior esquerre calçat mig", "cara": "cordó", "crin": "Dreta", "extra": "la més fosca"}}, {"id": "jamena", "name": "Jameña", "locs": ["cross-7"]}, {"id": "lluna", "name": "Lluna", "locs": ["cross-7"], "t": {"sexe": "Femella", "tipus": "Cavall/euga", "capa": "Tord pigat", "extra": "La torda (femella)"}}, {"id": "rovello", "name": "Rovelló", "locs": ["escola-a1"]}, {"id": "alamo", "name": "Alamo", "locs": ["escola-a1"]}, {"id": "kiku", "name": "Kiku", "locs": ["escola-a2"], "t": {"sexe": "Mascle", "tipus": "Poni C", "capa": "Tord rodat", "crin": "Esquerra", "cos": "petit y una mica gros", "extra": "te una sicatriu"}}, {"id": "chato", "name": "Chato", "locs": ["escola-a2"], "t": {"sexe": "Mascle", "tipus": "Poni C", "capa": "Tord rodat", "crin": "Dreta", "extra": "crin corta"}}, {"id": "candela", "name": "Candela", "locs": ["escola-a3"]}, {"id": "gomo", "name": "Gomo", "locs": ["escola-a4"], "t": {"sexe": "Mascle", "tipus": "Cavall/euga", "capa": "Tord pigat", "ext": "Ferida extremitat anterior dreta", "cara": "Remolí just al mig dels ulls", "crin": "Esquerra", "cos": "Ferides al costat esquerra", "extra": "El tord mascle (el mes prim)"}}, {"id": "beth", "name": "Beth", "locs": ["escola-a5"]}, {"id": "nit", "name": "Nit", "locs": ["escola-a6"]}, {"id": "marinada", "name": "Marinada", "locs": ["escola-a6"]}, {"id": "mia", "name": "Mia", "locs": ["escola-a7"]}, {"id": "noble", "name": "Noble", "locs": ["escola-b1"], "t": {"sexe": "Mascle", "tipus": "Cavall/euga", "capa": "Castany", "ext": "posterior D calçat mig, posterior E calçat mig, anterior E calçat baix", "cara": "estrella incipient, dos remolins", "crin": "Dreta", "extra": "té les extremitats fosques"}}, {"id": "perico", "name": "Perico", "locs": ["escola-b2"]}, {"id": "frida", "name": "Frida", "locs": ["escola-b3"]}, {"id": "chipiron", "name": "Chipirón", "locs": ["escola-b4"], "t": {"sexe": "Mascle", "tipus": "Poni D", "capa": "Castany fosc", "ext": "calçat curt extremitat anterior esquerre que no recobreix tota la corona", "cara": "careta lucero", "crin": "Dreta", "cos": "tons mes marró clar a la cua i les potes", "extra": "es un poni, per tant es mes petit que els altres que son cavalls"}}, {"id": "crema", "name": "Crema", "locs": ["escola-b5"]}, {"id": "falco", "name": "Falcó", "locs": ["escola-b6"]}, {"id": "napoleon", "name": "Napoleón", "locs": ["escola-b7"]}, {"id": "marinera", "name": "Marinera", "locs": ["escola-b8"]}, {"id": "xampu", "name": "Xampú", "locs": ["escola-b9"], "t": {"sexe": "Mascle", "tipus": "Cavall/euga", "capa": "Alatzà", "ext": "posterior izquierda calzado bajo", "cara": "lucero", "crin": "Dreta"}}, {"id": "elegida", "name": "Elegida", "locs": ["escola-b10"]}, {"id": "lisa", "name": "Lisa", "locs": ["escola-b11"], "t": {"sexe": "Femella", "tipus": "Cavall/euga", "capa": "Bayo", "ext": "Calçat mitja", "crin": "Dreta"}}, {"id": "pacha", "name": "Pacha", "locs": [], "t": {"sexe": "Mascle", "tipus": "Cavall/euga", "capa": "Castany", "ext": "Calçat baix posteriors", "cara": "Lucero", "crin": "Esquerra", "cos": "Gran i prim"}}, {"id": "hungara", "name": "Hungara", "locs": [], "t": {"sexe": "Femella", "tipus": "Cavall/euga", "capa": "Alatzà", "ext": "posterior derecho y anterior derecho", "cara": "cordon", "crin": "Dreta", "cos": "alta i prima", "extra": "es la única alazana"}}, {"id": "othar", "name": "Othar", "locs": [], "t": {"sexe": "Mascle", "tipus": "Cavall/euga", "capa": "Tord pigat", "crin": "Esquerra", "extra": "el cavall mes gran de tot el padook"}}, {"id": "simba", "name": "Simba", "locs": [], "t": {"sexe": "Mascle", "tipus": "Cavall/euga", "capa": "Bru", "crin": "Dreta", "cos": "accidental a la creu", "extra": "cavall castany que está més prim"}}, {"id": "pegaso", "name": "Pegaso", "locs": [], "t": {"sexe": "Mascle", "tipus": "Cavall/euga", "capa": "Tord pigat", "cara": "taca de carn", "crin": "Dreta", "extra": "únic mascle tord"}}, {"id": "v", "name": "V", "locs": [], "t": {"sexe": "Femella", "tipus": "Cavall/euga", "capa": "Castany fosc", "ext": "Calçat baix al peu dret", "cara": "Remoli a la front", "crin": "Dreta"}}, {"id": "blossom", "name": "Blossom", "locs": [], "t": {"sexe": "Femella", "tipus": "Poni C", "capa": "Castany", "cos": "estrella al front"}}, {"id": "veragua", "name": "Veragua", "locs": [], "t": {"sexe": "Femella", "tipus": "Cavall/euga", "capa": "Castany fosc", "ext": "calcat alto a las 4 patas", "cara": "nada", "crin": "Esquerra", "extra": "máscara animosa animal print"}}, {"id": "diskus", "name": "Diskus", "locs": [], "t": {"sexe": "Mascle", "tipus": "Cavall/euga", "capa": "Bru", "ext": "no té calçat", "crin": "Dreta", "extra": "màscara antimosques"}}, {"id": "relampago", "name": "Relàmpago", "locs": [], "t": {"sexe": "Mascle", "tipus": "Cavall/euga", "capa": "Alatzà", "ext": "no te calçat", "cara": "no te res"}}, {"id": "tiramisu", "name": "Tiramisú", "locs": [], "t": {"sexe": "Femella", "tipus": "Cavall/euga", "ext": "No te calçat", "cara": "no te res", "crin": "Esquerra", "extra": "màscara antimosques"}}, {"id": "simpson", "name": "Simpson", "locs": [], "t": {"sexe": "Mascle", "tipus": "Poni D", "capa": "Castany", "ext": "Calçat baix a 3 extremitats i a una pota té corona", "crin": "Dreta"}}, {"id": "sizzla", "name": "Sizzla", "locs": [], "t": {"sexe": "Mascle", "tipus": "Poni C", "capa": "Alatzà", "ext": "2 anteriors calçat mig", "cara": "Careto", "crin": "Dreta"}}, {"id": "dona", "name": "Doña", "locs": [], "t": {}}, {"id": "mylord", "name": "Mylord", "locs": [], "t": {"sexe": "Mascle", "tipus": "Cavall/euga", "capa": "Tord rodat", "crin": "Dreta"}}, {"id": "bravo", "name": "Bravo", "locs": [], "t": {"sexe": "Mascle", "tipus": "Cavall/euga", "capa": "Cremello", "cara": "estrella", "crin": "Dreta", "extra": "es la única al seu paddock"}}, {"id": "admiral", "name": "Admiral", "locs": [], "t": {"sexe": "Mascle", "tipus": "Cavall/euga", "capa": "Alatzà"}}, {"id": "paradoes", "name": "Paradoes", "locs": [], "t": {"sexe": "Femella", "tipus": "Cavall/euga", "capa": "Tord pigat", "ext": "Res", "cara": "Res", "crin": "Dreta", "cos": "Taca mes fosca a l'espatlla", "extra": "Es la torda mes alta i es diferencia per la taca a l'espatlla"}}, {"id": "wonderland", "name": "Wonderland", "locs": [], "t": {"sexe": "Mascle", "tipus": "Cavall/euga", "capa": "Castany fosc", "ext": "patas bajas", "cara": "cordo", "crin": "Esquerra", "cos": "3 puntos blancos en la cruz"}}, {"id": "cuca-2", "name": "Cuca (Ponis)", "locs": ["ponis-7b"]}, {"id": "estrella-2", "name": "Estrella (Escola)", "locs": ["escola-a7"]}, {"id": "fandango-2", "name": "Fandango (Sínia)", "locs": ["sinia-7b"]}]};</script>
+<script>
+const I18N = {
+es: {
+'Onbekende plek':'Lugar desconocido','Geslacht':'Sexo','Type':'Tipo','Vachtkleur':'Capa','Benen':'Extremidades','Hoofd':'Cara','Kant manen':'Lado de la crin','Lichaam':'Cuerpo','Herkenning':'Para reconocerlo',
+'Merrie (femella)':'Hembra','Mannelijk (mascle)':'Macho','Rechts':'Derecha','Links':'Izquierda',
+'Opslaan mislukt: ':'Error al guardar: ','Verwijderen mislukt':'Error al eliminar','Kon foto niet verwerken':'No se pudo procesar la foto','Dit bestand is geen leesbare foto':'Este archivo no es una foto válida','Foto verwerken…':'Procesando foto…',"Je hebt geen rechten om foto's te uploaden":'No tienes permiso para subir fotos','Foto opgeslagen voor {n}':'Foto guardada para {n}','Uploaden mislukt':'Error al subir',
+'Alles':'Todo','{n}: tik op een plek om te verplaatsen, of op een ander paard om te wisselen.':'{n}: toca un sitio para moverlo, o toca otro caballo para intercambiarlos.','{n} staat nu in {p}':'{n} está ahora en {p}','{a} en {b} zijn gewisseld':'{a} y {b} se han intercambiado',
+'Foto van {n}':'Foto de {n}','Nog geen foto':'Aún no hay foto','Andere foto':'Cambiar foto','Foto maken of kiezen':'Hacer o elegir foto','Heeft nog geen plek':'Aún no tiene sitio','Verplaatsen of wisselen':'Mover o intercambiar','Plek geven':'Asignar sitio','Kaart':'Mapa','Verplaats':'Mover','Weg':'Quitar','Weghalen uit {p}':'Quitar de {p}','+ Extra plek (bv. box én paddock)':'+ Otro sitio (p. ej. box y paddock)','Nog geen kenmerken ingevuld.':'Aún no hay características.','Naam en kenmerken bewerken':'Editar nombre y características',
+'Bewerken':'Editar','Nieuw paard':'Caballo nuevo','Naam':'Nombre','Opslaan':'Guardar','Annuleer':'Cancelar','Paard verwijderen':'Eliminar caballo','{c} paard':'{c} caballo','{c} paarden':'{c} caballos','Leeg':'Vacío','Paard hierheen zetten':'Poner un caballo aquí','Tip: houd een paard op de kaart even ingedrukt om het meteen te verplaatsen of te wisselen.':'Consejo: mantén pulsado un caballo en el mapa para moverlo o intercambiarlo al instante.','Wie moet naar {p}?':'¿Quién va a {p}?','Zoek paard…':'Buscar caballo…','Zoek paard':'Buscar caballo','Ook op de huidige plek laten staan':'Dejarlo también en su sitio actual','Kies':'Elegir','{n} weggehaald uit {p}':'{n} quitado de {p}','{n} en de foto-koppeling verdwijnen uit de app. Zeker weten?':'{n} desaparecerá de la app. ¿Seguro?','Ja, verwijderen':'Sí, eliminar','Paard verwijderd':'Caballo eliminado','Geen plek':'Sin sitio','+ Paard toevoegen':'+ Añadir caballo','Uitloggen':'Cerrar sesión','{c} paarden met een plek':'{c} caballos con sitio','Nog zonder plek ({c})':'Todavía sin sitio ({c})','Deze paarden staan wel in de kenmerkenlijst, maar niet op de plattegrond.':'Estos caballos están en la lista de características, pero no en el plano.','Geen paard gevonden.':'No se ha encontrado ningún caballo.','Toon':'Ver','Info':'Info','Geen paard met die naam.':'No hay ningún caballo con ese nombre.',
+'Dit apparaat':'Este dispositivo','Fout bij laden':'Error al cargar','Laden mislukt: ':'Error al cargar: ','Gedeeld':'Compartido','Database is nog leeg':'La base de datos está vacía','Laad eenmalig de {c} paarden en stallen uit de spreadsheet.':'Carga una vez los {c} caballos y boxes de la hoja de cálculo.','Startgegevens laden':'Cargar datos iniciales','Bezig…':'Cargando…','Mislukt: ':'Error: ','Alle paarden zijn geladen':'Todos los caballos están cargados','Verbinden…':'Conectando…','Inloggen':'Iniciar sesión','Log één keer in op dit toestel om de stal te bekijken en te wijzigen.':'Inicia sesión una vez en este dispositivo para ver y cambiar la cuadra.','E-mail':'Correo electrónico','Wachtwoord':'Contraseña','Inloggen mislukt: controleer e-mail en wachtwoord.':'No se pudo iniciar sesión: revisa el correo y la contraseña.','Geen verbinding':'Sin conexión','Gedeelde lijst leeg':'Lista compartida vacía','Bijwerken…':'Actualizando…','Offline':'Sin conexión','Laden…':'Cargando…',
+'Plattegrond':'Plano','Stallen':'Boxes','Paarden':'Caballos','Ongedaan maken':'Deshacer','Inzoomen':'Acercar','Uitzoomen':'Alejar','Wissen':'Borrar','Taal':'Idioma'
+},
+ca: {
+'Onbekende plek':'Lloc desconegut','Geslacht':'Sexe','Type':'Tipus','Vachtkleur':'Capa','Benen':'Extremitats','Hoofd':'Cara','Kant manen':'Costat crinera','Lichaam':'Cos','Herkenning':'Per reconèixer-lo',
+'Merrie (femella)':'Femella','Mannelijk (mascle)':'Mascle','Rechts':'Dreta','Links':'Esquerra',
+'Opslaan mislukt: ':'Error en desar: ','Verwijderen mislukt':'Error en eliminar','Kon foto niet verwerken':"No s'ha pogut processar la foto",'Dit bestand is geen leesbare foto':'Aquest fitxer no és una foto vàlida','Foto verwerken…':'Processant la foto…',"Je hebt geen rechten om foto's te uploaden":'No tens permís per pujar fotos','Foto opgeslagen voor {n}':'Foto desada per a {n}','Uploaden mislukt':'Error en pujar',
+'Alles':'Tot','{n}: tik op een plek om te verplaatsen, of op een ander paard om te wisselen.':'{n}: toca un lloc per moure’l, o un altre cavall per intercanviar-los.','{n} staat nu in {p}':'{n} és ara a {p}','{a} en {b} zijn gewisseld':"{a} i {b} s'han intercanviat",
+'Foto van {n}':'Foto de {n}','Nog geen foto':'Encara no hi ha foto','Andere foto':'Canviar foto','Foto maken of kiezen':'Fer o triar foto','Heeft nog geen plek':'Encara no té lloc','Verplaatsen of wisselen':'Moure o intercanviar','Plek geven':'Assignar lloc','Kaart':'Mapa','Verplaats':'Moure','Weg':'Treure','Weghalen uit {p}':'Treure de {p}','+ Extra plek (bv. box én paddock)':'+ Un altre lloc (p. ex. quadra i pàdoc)','Nog geen kenmerken ingevuld.':'Encara no hi ha característiques.','Naam en kenmerken bewerken':'Editar nom i característiques',
+'Bewerken':'Editar','Nieuw paard':'Cavall nou','Naam':'Nom','Opslaan':'Desar','Annuleer':'Cancel·lar','Paard verwijderen':'Eliminar cavall','{c} paard':'{c} cavall','{c} paarden':'{c} cavalls','Leeg':'Buit','Paard hierheen zetten':'Posar un cavall aquí','Tip: houd een paard op de kaart even ingedrukt om het meteen te verplaatsen of te wisselen.':'Consell: mantén premut un cavall al mapa per moure’l o intercanviar-lo de seguida.','Wie moet naar {p}?':'Qui va a {p}?','Zoek paard…':'Cerca cavall…','Zoek paard':'Cerca cavall','Ook op de huidige plek laten staan':'Deixar-lo també al lloc actual','Kies':'Triar','{n} weggehaald uit {p}':'{n} tret de {p}','{n} en de foto-koppeling verdwijnen uit de app. Zeker weten?':"{n} desapareixerà de l'app. N'estàs segur?",'Ja, verwijderen':'Sí, eliminar','Paard verwijderd':'Cavall eliminat','Geen plek':'Sense lloc','+ Paard toevoegen':'+ Afegir cavall','Uitloggen':'Tancar sessió','{c} paarden met een plek':'{c} cavalls amb lloc','Nog zonder plek ({c})':'Encara sense lloc ({c})','Deze paarden staan wel in de kenmerkenlijst, maar niet op de plattegrond.':'Aquests cavalls són a la llista de característiques, però no al mapa.','Geen paard gevonden.':"No s'ha trobat cap cavall.",'Toon':'Veure','Info':'Info','Geen paard met die naam.':'No hi ha cap cavall amb aquest nom.',
+'Dit apparaat':'Aquest dispositiu','Fout bij laden':'Error en carregar','Laden mislukt: ':'Error en carregar: ','Gedeeld':'Compartit','Database is nog leeg':'La base de dades és buida','Laad eenmalig de {c} paarden en stallen uit de spreadsheet.':'Carrega una vegada els {c} cavalls i quadres del full de càlcul.','Startgegevens laden':'Carregar dades inicials','Bezig…':'Carregant…','Mislukt: ':'Error: ','Alle paarden zijn geladen':'Tots els cavalls estan carregats','Verbinden…':'Connectant…','Inloggen':'Iniciar sessió','Log één keer in op dit toestel om de stal te bekijken en te wijzigen.':'Inicia sessió una vegada en aquest dispositiu per veure i canviar la quadra.','E-mail':'Correu electrònic','Wachtwoord':'Contrasenya','Inloggen mislukt: controleer e-mail en wachtwoord.':"No s'ha pogut iniciar sessió: revisa el correu i la contrasenya.",'Geen verbinding':'Sense connexió','Gedeelde lijst leeg':'Llista compartida buida','Bijwerken…':'Actualitzant…','Offline':'Sense connexió','Laden…':'Carregant…',
+'Plattegrond':'Mapa','Stallen':'Quadres','Paarden':'Cavalls','Ongedaan maken':'Desfer','Inzoomen':'Apropar','Uitzoomen':'Allunyar','Wissen':'Esborrar','Taal':'Idioma'
+},
+en: {
+'Onbekende plek':'Unknown place','Geslacht':'Sex','Type':'Type','Vachtkleur':'Coat','Benen':'Legs','Hoofd':'Face','Kant manen':'Mane side','Lichaam':'Body','Herkenning':'How to recognise',
+'Merrie (femella)':'Mare','Mannelijk (mascle)':'Male','Rechts':'Right','Links':'Left',
+'Opslaan mislukt: ':'Saving failed: ','Verwijderen mislukt':'Deleting failed','Kon foto niet verwerken':'Could not process the photo','Dit bestand is geen leesbare foto':'This file is not a readable photo','Foto verwerken…':'Processing photo…',"Je hebt geen rechten om foto's te uploaden":"You don't have permission to upload photos",'Foto opgeslagen voor {n}':'Photo saved for {n}','Uploaden mislukt':'Upload failed',
+'Alles':'All','{n}: tik op een plek om te verplaatsen, of op een ander paard om te wisselen.':'{n}: tap a place to move, or tap another horse to swap.','{n} staat nu in {p}':'{n} is now in {p}','{a} en {b} zijn gewisseld':'{a} and {b} have been swapped',
+'Foto van {n}':'Photo of {n}','Nog geen foto':'No photo yet','Andere foto':'Change photo','Foto maken of kiezen':'Take or choose photo','Heeft nog geen plek':'No place yet','Verplaatsen of wisselen':'Move or swap','Plek geven':'Give a place','Kaart':'Map','Verplaats':'Move','Weg':'Remove','Weghalen uit {p}':'Remove from {p}','+ Extra plek (bv. box én paddock)':'+ Extra place (e.g. stable and paddock)','Nog geen kenmerken ingevuld.':'No characteristics yet.','Naam en kenmerken bewerken':'Edit name and characteristics',
+'Bewerken':'Edit','Nieuw paard':'New horse','Naam':'Name','Opslaan':'Save','Annuleer':'Cancel','Paard verwijderen':'Delete horse','{c} paard':'{c} horse','{c} paarden':'{c} horses','Leeg':'Empty','Paard hierheen zetten':'Put a horse here','Tip: houd een paard op de kaart even ingedrukt om het meteen te verplaatsen of te wisselen.':'Tip: press and hold a horse on the map to move or swap it straight away.','Wie moet naar {p}?':'Who goes to {p}?','Zoek paard…':'Search horse…','Zoek paard':'Search horse','Ook op de huidige plek laten staan':'Also keep it in its current place','Kies':'Choose','{n} weggehaald uit {p}':'{n} removed from {p}','{n} en de foto-koppeling verdwijnen uit de app. Zeker weten?':'{n} will disappear from the app. Are you sure?','Ja, verwijderen':'Yes, delete','Paard verwijderd':'Horse deleted','Geen plek':'No place','+ Paard toevoegen':'+ Add horse','Uitloggen':'Log out','{c} paarden met een plek':'{c} horses with a place','Nog zonder plek ({c})':'No place yet ({c})','Deze paarden staan wel in de kenmerkenlijst, maar niet op de plattegrond.':'These horses are in the characteristics list but not on the map.','Geen paard gevonden.':'No horse found.','Toon':'Show','Info':'Info','Geen paard met die naam.':'No horse with that name.',
+'Dit apparaat':'This device','Fout bij laden':'Loading error','Laden mislukt: ':'Loading failed: ','Gedeeld':'Shared','Database is nog leeg':'The database is empty','Laad eenmalig de {c} paarden en stallen uit de spreadsheet.':'Load the {c} horses and stables from the spreadsheet once.','Startgegevens laden':'Load starting data','Bezig…':'Working…','Mislukt: ':'Failed: ','Alle paarden zijn geladen':'All horses are loaded','Verbinden…':'Connecting…','Inloggen':'Log in','Log één keer in op dit toestel om de stal te bekijken en te wijzigen.':'Log in once on this device to view and change the stables.','E-mail':'Email','Wachtwoord':'Password','Inloggen mislukt: controleer e-mail en wachtwoord.':'Login failed: check your email and password.','Geen verbinding':'No connection','Gedeelde lijst leeg':'Shared list empty','Bijwerken…':'Updating…','Offline':'Offline','Laden…':'Loading…',
+'Plattegrond':'Map','Stallen':'Stables','Paarden':'Horses','Ongedaan maken':'Undo','Inzoomen':'Zoom in','Uitzoomen':'Zoom out','Wissen':'Clear','Taal':'Language'
+}};
+const LANGS = ['es','ca','en','nl'];
+let LANG = (() => { try { const s = localStorage.getItem('lt-lang'); if (LANGS.includes(s)) return s; } catch (e) {} const n = (navigator.language || '').slice(0, 2).toLowerCase(); return LANGS.includes(n) ? n : 'es'; })();
+function L(s, v) { let r = (I18N[LANG] && I18N[LANG][s]) || s; if (v) for (const k in v) r = r.split('{' + k + '}').join(v[k]); return r; }
+
+{
+const D = window.SEED;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+const G = Object.fromEntries(D.groups.map(g => [g.id, g]));
+const PL = Object.fromEntries(D.places.map(p => [p.id, p]));
+const plName = id => { const p = PL[id]; return p ? G[p.g].name + ' ' + p.n.toUpperCase() : L('Onbekende plek'); };
+const FIELDS = [['sexe','Geslacht'],['tipus','Type'],['capa','Vachtkleur'],['ext','Benen'],['cara','Hoofd'],['crin','Kant manen'],['cos','Lichaam'],['extra','Herkenning']];
+const F = () => FIELDS.map(([k, l]) => [k, L(l)]);
+const VALS = {sexe:{Femella:'Merrie (femella)',Mascle:'Mannelijk (mascle)'},crin:{Dreta:'Rechts',Esquerra:'Links'}};
+const val = (k, v) => VALS[k] && VALS[k][v] ? L(VALS[k][v]) : v;
+const LKEY = 'lt-manege-v1';
+
+let H = {};            // id -> horse {id,name,locs,t,ph}
+let mode = 'local';    // 'local' | 'db'
+let db = null, assets = null, sb = null;
+let undoOps = null;
+let pick = null;       // {hid, from}
+const urls = {};       // hid -> {f,th} object URLs (local mode photos)
+
+/* ---------- storage ---------- */
+function loadLocal() {
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem(LKEY) || 'null'); } catch (e) {}
+  const arr = saved || D.horses;
+  H = {}; for (const h of arr) H[h.id] = {...h, locs: [...(h.locs || [])]};
+}
+function saveLocal() { try { localStorage.setItem(LKEY, JSON.stringify(Object.values(H))); } catch (e) {} }
+const chains = {};
+function persist(h) {
+  if (mode === 'sb') { const row = {id: h.id, name: h.name, locs: h.locs, t: h.t || {}, ph: h.ph || null, upd: Date.now()}; chains[h.id] = (chains[h.id] || Promise.resolve()).then(async () => { const {error} = await sb.from('horses').upsert(row); if (error) throw error; }).catch(e => toast(L('Opslaan mislukt: ') + (e && e.message || e), false)); return; }
+  if (mode !== 'db') { saveLocal(); return; }
+  const body = {name: h.name, locs: h.locs, t: h.t || {}, ph: h.ph || null, upd: Date.now()};
+  chains[h.id] = (chains[h.id] || Promise.resolve()).then(() => db.doc('horses/' + h.id).set(body)).catch(e => toast(L('Opslaan mislukt: ') + (e && e.message || e)));
+}
+function removeDoc(id) {
+  if (mode === 'sb') { sb.from('horses').delete().eq('id', id).then(r => { if (r.error) toast(L('Verwijderen mislukt'), false); }); return; }
+  if (mode !== 'db') { saveLocal(); return; }
+  chains[id] = (chains[id] || Promise.resolve()).then(() => db.doc('horses/' + id).delete()).catch(() => {});
+}
+function idb() {
+  return new Promise((res, rej) => { const r = indexedDB.open('lt-manege', 1); r.onupgradeneeded = () => r.result.createObjectStore('photos'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+}
+async function idbPut(k, v) { const d = await idb(); return new Promise(r => { const tx = d.transaction('photos', 'readwrite'); tx.objectStore('photos').put(v, k); tx.oncomplete = r; }); }
+async function idbAll() {
+  const d = await idb(); return new Promise(r => { const out = {}; const tx = d.transaction('photos'); const c = tx.objectStore('photos').openCursor(); c.onsuccess = () => { const cur = c.result; if (cur) { out[cur.key] = cur.value; cur.continue(); } else r(out); }; c.onerror = () => r(out); });
+}
+async function loadLocalPhotos() {
+  try { const all = await idbAll(); for (const [k, v] of Object.entries(all)) urls[k] = {f: URL.createObjectURL(v.f), th: URL.createObjectURL(v.th)}; } catch (e) {}
+}
+function pic(h, big) {
+  if (!h || !h.ph) return '';
+  if (h.ph.sb) { const u = big ? h.ph.f : (h.ph.th || h.ph.f); return /^https:\/\//.test(u || '') ? u : ''; }
+  if (h.ph.f) return '/_blob/' + encodeURIComponent(big ? h.ph.f : (h.ph.th || h.ph.f));
+  const u = urls[h.id]; return u ? (big ? u.f : u.th) : '';
+}
+
+/* ---------- photos ---------- */
+function shrink(file, max, q) {
+  return new Promise((res, rej) => {
+    const img = new Image(); const u = URL.createObjectURL(file);
+    img.onload = () => { const s = Math.min(1, max / Math.max(img.width, img.height)); const c = document.createElement('canvas'); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u); c.toBlob(b => b ? res(b) : rej(new Error(L('Kon foto niet verwerken'))), 'image/jpeg', q); };
+    img.onerror = () => { URL.revokeObjectURL(u); rej(new Error(L('Dit bestand is geen leesbare foto'))); };
+    img.src = u;
+  });
+}
+let photoFor = null;
+$('file').addEventListener('change', async e => {
+  const f = e.target.files[0]; e.target.value = ''; const h = H[photoFor]; if (!f || !h) return;
+  toast(L('Foto verwerken…'), false);
+  try {
+    const [big, th] = await Promise.all([shrink(f, 1400, .82), shrink(f, 220, .75)]);
+    if (mode === 'sb') {
+      const base = h.id + '/' + Date.now(), st = sb.storage.from('fotos');
+      for (const [p, bl] of [[base + '.jpg', big], [base + '-klein.jpg', th]]) { const {error} = await st.upload(p, bl, {contentType: 'image/jpeg', upsert: true}); if (error) throw error; }
+      h.ph = {sb: 1, f: st.getPublicUrl(base + '.jpg').data.publicUrl, th: st.getPublicUrl(base + '-klein.jpg').data.publicUrl};
+    } else if (mode === 'db') {
+      if (!assets) throw new Error(L("Je hebt geen rechten om foto's te uploaden"));
+      const a = await assets.upload(big); const b = await assets.upload(th);
+      h.ph = {f: a.id, th: b.id};
+    } else {
+      await idbPut(h.id, {f: big, th});
+      urls[h.id] = {f: URL.createObjectURL(big), th: URL.createObjectURL(th)};
+      h.ph = {local: 1, v: Date.now()};
+    }
+    persist(h); renderAll(); if (sheetFor === h.id) openHorse(h.id);
+    toast(L('Foto opgeslagen voor {n}', {n: h.name}), false);
+  } catch (err) { toast(err.message || L('Uploaden mislukt'), false); }
+});
+
+/* ---------- map ---------- */
+let scale = 1;
+const vp = $('vp'), canvas = $('canvas'), mapin = $('mapin');
+function rgb(s) { return s ? 'rgb(' + s + ')' : ''; }
+function buildStructs() {
+  canvas.style.width = D.W + 'px'; canvas.style.height = D.H + 'px';
+  canvas.innerHTML = D.structs.map(s => `<div class="st ${s.k}" style="left:${s.x}px;top:${s.y}px;width:${s.w}px;height:${s.h}px;${s.bg && s.k !== 'hdr' ? 'background:' + rgb(s.bg) + ';' : ''}">${s.k === 'road' ? '' : esc(s.t)}</div>`).join('') + '<div id="pls"></div>';
+}
+function chip(h, pid, cls) {
+  const u = pic(h);
+  return `<span class="hc ${cls || ''}" data-h="${esc(h.id)}" data-p="${esc(pid)}">${u ? `<img src="${esc(u)}" alt="">` : ''}${esc(h.name)}</span>`;
+}
+function byPlace() {
+  const m = {}; for (const h of Object.values(H)) for (const p of h.locs) (m[p] = m[p] || []).push(h);
+  for (const k in m) m[k].sort((a, b) => a.name.localeCompare(b.name)); return m;
+}
+function renderMap(bp) {
+  const qq = norm($('q').value);
+  $('pls').innerHTML = D.places.map(p => {
+    const hs = bp[p.id] || [], col = G[p.g].color;
+    const hit = qq && hs.some(h => norm(h.name).includes(qq));
+    return `<div class="pl ${hs.length ? '' : 'empty'} ${hit ? 'hit' : ''}" data-p="${p.id}" style="left:${p.x}px;top:${p.y}px;width:${p.w}px;height:${p.h}px;background-color:${col}" title="${esc(plName(p.id))}"><span class="no">${esc(p.n.toUpperCase())}</span>${hs.map(h => chip(h, p.id, (qq && norm(h.name).includes(qq) ? 'hit ' : '') + (pick && pick.hid === h.id && pick.from === p.id ? 'src' : ''))).join('')}</div>`;
+  }).join('');
+}
+function setScale(s, cx, cy) {
+  s = Math.max(.25, Math.min(2.6, s));
+  const r = vp.getBoundingClientRect();
+  if (cx == null) { cx = r.width / 2; cy = r.height / 2; }
+  const ux = (vp.scrollLeft + cx) / scale, uy = (vp.scrollTop + cy) / scale;
+  scale = s; canvas.style.transform = `scale(${s})`;
+  mapin.style.width = D.W * s + 'px'; mapin.style.height = D.H * s + 'px';
+  vp.scrollLeft = ux * s - cx; vp.scrollTop = uy * s - cy;
+}
+function flyTo(x, y, w, h, minS) {
+  const r = vp.getBoundingClientRect();
+  let s = Math.min(r.width / (w + 40), r.height / (h + 40));
+  s = Math.max(minS || .5, Math.min(1.8, s));
+  scale = s; canvas.style.transform = `scale(${s})`; mapin.style.width = D.W * s + 'px'; mapin.style.height = D.H * s + 'px';
+  vp.scrollLeft = (x + w / 2) * s - r.width / 2; vp.scrollTop = (y + h / 2) * s - r.height / 2;
+}
+function zone(g) {
+  const ps = D.places.filter(p => p.g === g);
+  const x0 = Math.min(...ps.map(p => p.x)), y0 = Math.min(...ps.map(p => p.y)), x1 = Math.max(...ps.map(p => p.x + p.w)), y1 = Math.max(...ps.map(p => p.y + p.h));
+  flyTo(x0, y0, x1 - x0, y1 - y0, .9);
+}
+function showOnMap(hid, pid) {
+  setView('map'); closeSearch();
+  const p = PL[pid]; if (!p) return;
+  flyTo(p.x, p.y, p.w, p.h, 1.4);
+  requestAnimationFrame(() => { const el = canvas.querySelector(`.hc[data-h="${CSS.escape(hid)}"][data-p="${CSS.escape(pid)}"]`); if (el) { el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); } });
+}
+$('zin').onclick = () => setScale(scale * 1.35);
+$('zout').onclick = () => setScale(scale / 1.35);
+function drawZones() { $('zones').innerHTML = D.groups.filter(g => g.id !== 'cross').map(g => `<button data-g="${g.id}"><i style="background:${g.color}"></i>${esc(g.name)}</button>`).join('') + `<button data-g="all">${L('Alles')}</button>`; }
+drawZones();
+$('zones').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.g === 'all') { const r = vp.getBoundingClientRect(); setScale(Math.min(r.width / D.W, r.height / D.H)); vp.scrollTo(0, 0); } else if (b.dataset.g === 'pcross') { const ps = D.places.filter(p => p.g === 'pcross' || p.g === 'cross'); const x0 = Math.min(...ps.map(p => p.x)), y0 = Math.min(...ps.map(p => p.y)); flyTo(x0, y0, Math.max(...ps.map(p => p.x + p.w)) - x0, 460, .9); } else zone(b.dataset.g); });
+// pinch zoom
+let pinch = null;
+const dist = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+vp.addEventListener('touchstart', e => { if (e.touches.length === 2) { const r = vp.getBoundingClientRect(); pinch = {d: dist(e.touches), s: scale, cx: (e.touches[0].clientX + e.touches[1].clientX) / 2 - r.left, cy: (e.touches[0].clientY + e.touches[1].clientY) / 2 - r.top}; cancelPress(); } }, {passive: true});
+vp.addEventListener('touchmove', e => { if (pinch && e.touches.length === 2) { e.preventDefault(); setScale(pinch.s * dist(e.touches) / pinch.d, pinch.cx, pinch.cy); } }, {passive: false});
+vp.addEventListener('touchend', e => { if (e.touches.length < 2) pinch = null; });
+vp.addEventListener('wheel', e => { if (e.ctrlKey || e.metaKey) { e.preventDefault(); const r = vp.getBoundingClientRect(); setScale(scale * (e.deltaY < 0 ? 1.1 : 1 / 1.1), e.clientX - r.left, e.clientY - r.top); } }, {passive: false});
+
+/* ---------- long press on a horse = start move ---------- */
+let press = null, suppressClick = false;
+function cancelPress() { if (press) clearTimeout(press.t); press = null; }
+document.addEventListener('pointerdown', e => {
+  const c = e.target.closest('.hc'); if (!c || pick) return;
+  press = {x: e.clientX, y: e.clientY, t: setTimeout(() => { press = null; suppressClick = true; if (navigator.vibrate) try { navigator.vibrate(25); } catch (er) {} startPick(c.dataset.h, c.dataset.p); }, 480)};
+});
+document.addEventListener('pointermove', e => { if (press && Math.hypot(e.clientX - press.x, e.clientY - press.y) > 9) cancelPress(); });
+document.addEventListener('pointerup', cancelPress); document.addEventListener('pointercancel', cancelPress);
+document.addEventListener('contextmenu', e => { if (e.target.closest('.hc')) e.preventDefault(); });
+
+/* ---------- taps on map + stallen list ---------- */
+function onTap(e) {
+  if (suppressClick) { suppressClick = false; return; }
+  const c = e.target.closest('.hc'), p = e.target.closest('[data-p]');
+  if (pick) {
+    if (c && !(c.dataset.h === pick.hid && c.dataset.p === pick.from)) return pick.from ? doSwap(pick.hid, pick.from, c.dataset.h, c.dataset.p) : doMove(pick.hid, null, c.dataset.p);
+    if (p) return doMove(pick.hid, pick.from, p.dataset.p);
+    return;
+  }
+  if (c) return openHorse(c.dataset.h, c.dataset.p);
+  if (p) return openPlace(p.dataset.p);
+}
+canvas.addEventListener('click', onTap);
+$('stal').addEventListener('click', onTap);
+
+/* ---------- moves ---------- */
+function snapshot(ids) { return ids.filter(Boolean).map(id => ({id, locs: [...H[id].locs]})); }
+function startPick(hid, from) {
+  closeSheet(); pick = {hid, from: from || null};
+  document.body.classList.add('pick');
+  $('btext').textContent = L('{n}: tik op een plek om te verplaatsen, of op een ander paard om te wisselen.', {n: H[hid].name});
+  $('banner').classList.add('on'); renderAll();
+}
+function endPick() { pick = null; document.body.classList.remove('pick'); $('banner').classList.remove('on'); renderAll(); }
+$('bcancel').onclick = endPick;
+function doMove(hid, from, to) {
+  const h = H[hid]; if (!h) return endPick();
+  if (from === to) return endPick();
+  undoOps = snapshot([hid]);
+  h.locs = h.locs.filter(l => l !== from && l !== to); h.locs.push(to);
+  persist(h); endPick();
+  toast(L('{n} staat nu in {p}', {n: h.name, p: plName(to)}), true);
+}
+function doSwap(a, pa, b, pb) {
+  const A = H[a], B = H[b]; if (!A || !B) return endPick();
+  if (a === b) return endPick();
+  undoOps = snapshot([a, b]);
+  if (pa) A.locs = A.locs.map(l => l === pa ? pb : l); else A.locs.push(pb);
+  if (!pa) B.locs = B.locs.filter(l => l !== pb); else B.locs = B.locs.map(l => l === pb ? pa : l);
+  A.locs = [...new Set(A.locs)]; B.locs = [...new Set(B.locs)];
+  persist(A); persist(B); endPick();
+  toast(pa ? L('{a} en {b} zijn gewisseld', {a: A.name, b: B.name}) : L('{n} staat nu in {p}', {n: A.name, p: plName(pb)}), true);
+}
+$('tundo').onclick = () => { if (!undoOps) return; for (const o of undoOps) if (H[o.id]) { H[o.id].locs = o.locs; persist(H[o.id]); } undoOps = null; hideToast(); renderAll(); };
+let tt = null;
+function toast(msg, undo) { $('ttext').textContent = msg; $('tundo').style.display = undo ? '' : 'none'; $('toast').classList.add('on'); clearTimeout(tt); tt = setTimeout(hideToast, undo ? 6000 : 3000); }
+function hideToast() { $('toast').classList.remove('on'); }
+
+/* ---------- sheet ---------- */
+let sheetFor = null;
+function openSheet(html) { $('sbody').innerHTML = html; $('sheet').classList.add('on'); $('scrim').classList.add('on'); $('sheet').scrollTop = 0; }
+function closeSheet() { $('sheet').classList.remove('on'); $('scrim').classList.remove('on'); sheetFor = null; }
+$('scrim').onclick = closeSheet;
+addEventListener('keydown', e => { if (e.key === 'Escape') { if (pick) endPick(); else closeSheet(); } });
+
+function openHorse(hid, viaPid) {
+  const h = H[hid]; if (!h) return; sheetFor = hid;
+  const u = pic(h, true), t = h.t || {};
+  const traits = F().filter(([k]) => t[k]).map(([k, l]) => `<dt>${esc(l)}</dt><dd>${esc(val(k, t[k]))}</dd>`).join('');
+  openSheet(`
+    <div class="photo ${u ? '' : 'none'}">${u ? `<img src="${esc(u)}" alt="${esc(L('Foto van {n}', {n: h.name}))}">` : `<div class="ph">${L('Nog geen foto')}</div>`}
+      <label class="btn ${u ? '' : 'acc'} sm" for="file" data-a="photo">${u ? L('Andere foto') : L('Foto maken of kiezen')}</label></div>
+    <h3>${esc(h.name)}</h3>
+    <div class="sub">${h.locs.length ? h.locs.map(plName).map(esc).join(' · ') : L('Heeft nog geen plek')}</div>
+    <div class="row"><button class="btn acc" data-a="move" data-p="${esc(viaPid && h.locs.includes(viaPid) ? viaPid : (h.locs[0] || ''))}">${h.locs.length ? L('Verplaatsen of wisselen') : L('Plek geven')}</button></div>
+    ${h.locs.length ? `<div class="locs">${h.locs.map(l => `<div class="loc"><i style="background:${PL[l] ? G[PL[l].g].color : '#ccc'}"></i><span>${esc(plName(l))}</span><button class="btn sm" data-a="show" data-p="${esc(l)}">${L('Kaart')}</button>${h.locs.length > 1 ? `<button class="btn sm" data-a="move" data-p="${esc(l)}">${L('Verplaats')}</button>` : ''}<button class="btn sm" data-a="unloc" data-p="${esc(l)}" aria-label="${esc(L('Weghalen uit {p}', {p: plName(l)}))}">${L('Weg')}</button></div>`).join('')}</div>` : ''}
+    <button class="btn sm" data-a="addloc" style="margin-top:8px">${L('+ Extra plek (bv. box én paddock)')}</button>
+    ${traits ? `<dl>${traits}</dl>` : `<p class="note">${L('Nog geen kenmerken ingevuld.')}</p>`}
+    <div class="row"><button class="btn" data-a="edit">${L('Naam en kenmerken bewerken')}</button></div>`);
+  photoFor = hid;
+}
+function openEdit(hid) {
+  const h = hid ? H[hid] : {id: '', name: '', locs: [], t: {}}; const t = h.t || {};
+  openSheet(`<h3>${hid ? L('Bewerken') : L('Nieuw paard')}</h3>
+    <form class="ed" id="edf"><label for="e-name">${L('Naam')}</label><input id="e-name" required value="${esc(h.name)}">
+    ${F().map(([k, l]) => `<label for="e-${k}">${esc(l)}</label>${k === 'sexe' ? `<select id="e-${k}"><option value=""></option><option value="Femella" ${t[k] === 'Femella' ? 'selected' : ''}>${L('Merrie (femella)')}</option><option value="Mascle" ${t[k] === 'Mascle' ? 'selected' : ''}>${L('Mannelijk (mascle)')}</option></select>` : k === 'crin' ? `<select id="e-${k}"><option value=""></option><option value="Dreta" ${t[k] === 'Dreta' ? 'selected' : ''}>${L('Rechts')}</option><option value="Esquerra" ${t[k] === 'Esquerra' ? 'selected' : ''}>${L('Links')}</option></select>` : `<input id="e-${k}" value="${esc(t[k])}">`}`).join('')}
+    <div class="row"><button class="btn pri" type="submit">${L('Opslaan')}</button><button class="btn" type="button" data-a="${hid ? 'back' : 'close'}">${L('Annuleer')}</button></div>
+    ${hid ? `<div class="row"><button class="btn del" type="button" data-a="delask">${L('Paard verwijderen')}</button></div><div id="delc"></div>` : ''}</form>`);
+  $('edf').addEventListener('submit', e => {
+    e.preventDefault();
+    const name = $('e-name').value.trim(); if (!name) return;
+    const nt = {}; for (const [k] of FIELDS) { const v = $('e-' + k).value.trim(); if (v) nt[k] = v; }
+    let x = hid ? H[hid] : null;
+    if (!x) { let id = norm(name).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'paard'; while (H[id]) id += '-n'; x = H[id] = {id, name, locs: [], t: {}}; }
+    x.name = name; x.t = nt; persist(x); renderAll(); openHorse(x.id);
+  });
+  sheetFor = hid;
+}
+function openPlace(pid) {
+  const p = PL[pid]; if (!p) return; const hs = byPlace()[pid] || [];
+  openSheet(`<h3>${esc(plName(pid))}</h3><div class="sub">${hs.length ? L(hs.length === 1 ? '{c} paard' : '{c} paarden', {c: hs.length}) : L('Leeg')}${p.note ? ' · ' + esc(p.note) : ''}</div>
+    ${hs.map(h => hrow(h, false)).join('')}
+    <div class="row"><button class="btn acc" data-a="putpick" data-p="${esc(pid)}">${L('Paard hierheen zetten')}</button></div>
+    <p class="note">${L('Tip: houd een paard op de kaart even ingedrukt om het meteen te verplaatsen of te wisselen.')}</p>`);
+}
+function openPutHere(pid) {
+  openSheet(`<h3>${esc(L('Wie moet naar {p}?', {p: plName(pid)}))}</h3>
+    <div class="ed"><input id="pq" placeholder="${L('Zoek paard…')}" autocomplete="off" aria-label="${L('Zoek paard')}"></div>
+    <label class="note" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="keep"> ${L('Ook op de huidige plek laten staan')}</label>
+    <div class="pickl" id="pl2"></div>`);
+  const draw = () => { const qq = norm($('pq').value); $('pl2').innerHTML = sorted().filter(h => !qq || norm(h.name).includes(qq)).slice(0, 80).map(h => `<button class="hrow" data-a="puthere" data-h="${esc(h.id)}" data-p="${esc(pid)}">${av(h)}<div><div class="nm">${esc(h.name)}</div><div class="lc">${esc(h.locs.map(plName).join(' · ') || L('Geen plek'))}</div></div><span class="go">${L('Kies')}</span></button>`).join(''); };
+  $('pq').addEventListener('input', draw); draw();
+}
+$('sheet').addEventListener('click', e => {
+  const b = e.target.closest('[data-a]'); if (!b) return; const a = b.dataset.a, hid = sheetFor;
+  if (a === 'photo') { photoFor = hid; return; }
+  if (a === 'move') return startPick(hid, b.dataset.p || null);
+  if (a === 'show') { closeSheet(); return showOnMap(hid, b.dataset.p); }
+  if (a === 'addloc') return startPick(hid, null);
+  if (a === 'unloc') { const h = H[hid]; undoOps = snapshot([hid]); h.locs = h.locs.filter(l => l !== b.dataset.p); persist(h); renderAll(); openHorse(hid); return toast(L('{n} weggehaald uit {p}', {n: h.name, p: plName(b.dataset.p)}), true); }
+  if (a === 'edit') return openEdit(hid);
+  if (a === 'back') return openHorse(hid);
+  if (a === 'close') return closeSheet();
+  if (a === 'open') return openHorse(b.dataset.h);
+  if (a === 'putpick') return openPutHere(b.dataset.p);
+  if (a === 'puthere') { const h = H[b.dataset.h], to = b.dataset.p; undoOps = snapshot([h.id]); if (!$('keep').checked && h.locs.length === 1) h.locs = []; h.locs = [...new Set([...h.locs, to])]; persist(h); closeSheet(); renderAll(); return toast(`${h.name} staat nu in ${plName(to)}`, true); }
+  if (a === 'delask') { $('delc').innerHTML = `<p class="note">${esc(L('{n} en de foto-koppeling verdwijnen uit de app. Zeker weten?', {n: H[hid].name}))}</p><button class="btn del" type="button" data-a="delyes">${L('Ja, verwijderen')}</button>`; return; }
+  if (a === 'delyes') { delete H[hid]; removeDoc(hid); closeSheet(); renderAll(); return toast(L('Paard verwijderd'), false); }
+});
+
+/* ---------- lists ---------- */
+const sorted = () => Object.values(H).sort((a, b) => a.name.localeCompare(b.name));
+function av(h) { const u = pic(h); return `<span class="av">${u ? `<img src="${esc(u)}" alt="" loading="lazy">` : esc(h.name.slice(0, 1).toUpperCase())}</span>`; }
+function hrow(h, withMap) {
+  return `<button class="hrow" data-a="open" data-h="${esc(h.id)}">${av(h)}<div><div class="nm">${esc(h.name)}</div><div class="lc">${esc(h.locs.map(plName).join(' · ') || L('Geen plek'))}</div></div>${withMap && h.locs[0] ? `<span class="go" data-a="map" data-h="${esc(h.id)}" data-p="${esc(h.locs[0])}">${L('Kaart')}</span>` : ''}</button>`;
+}
+function renderList() {
+  const qq = norm($('q').value); const hs = sorted().filter(h => !qq || norm(h.name).includes(qq));
+  const none = hs.filter(h => !h.locs.length), some = hs.filter(h => h.locs.length);
+  $('list').innerHTML = `<div class="row"><button class="btn pri" id="addh">${L('+ Paard toevoegen')}</button>${mode === 'sb' ? `<button class="btn" id="logout">${L('Uitloggen')}</button>` : ''}</div>
+    <h2>${L('{c} paarden met een plek', {c: some.length})}</h2>${some.map(h => hrow(h, true)).join('')}
+    ${mode === 'sb' ? '' : ''}${none.length ? `<h2>${L('Nog zonder plek ({c})', {c: none.length})}</h2><p class="note">${L('Deze paarden staan wel in de kenmerkenlijst, maar niet op de plattegrond.')}</p>${none.map(h => hrow(h, false)).join('')}` : ''}`;
+}
+$('list').addEventListener('click', e => {
+  if (e.target.id === 'addh') return openEdit(null);
+  if (e.target.id === 'logout') return window.stalLogout();
+  const m = e.target.closest('[data-a="map"]'); if (m) { e.stopPropagation(); return showOnMap(m.dataset.h, m.dataset.p); }
+  const b = e.target.closest('[data-a="open"]'); if (b) openHorse(b.dataset.h);
+});
+function renderStal(bp) {
+  const qq = norm($('q').value);
+  $('stal').innerHTML = D.groups.map(g => {
+    const ps = D.places.filter(p => p.g === g.id).sort((a, b) => a.n.localeCompare(b.n, 'nl', {numeric: true}));
+    const rows = ps.map(p => { const hs = bp[p.id] || []; if (qq && !hs.some(h => norm(h.name).includes(qq))) return ''; return `<div class="prow" data-p="${p.id}"><b>${esc(p.n.toUpperCase())}</b><div class="chips">${hs.length ? hs.map(h => chip(h, p.id, (qq && norm(h.name).includes(qq) ? 'hit ' : '') + (pick && pick.hid === h.id && pick.from === p.id ? 'src' : ''))).join('') : '<span class="em">' + L('Leeg') + (p.note ? ' · ' + esc(p.note) : '') + '</span>'}</div></div>`; }).join('');
+    return rows ? `<h2><i style="background:${g.color}"></i>${esc(g.name)}</h2>${rows}` : '';
+  }).join('') || '<p class="note">' + L('Geen paard gevonden.') + '</p>';
+}
+
+/* ---------- search ---------- */
+function closeSearch() { $('sres').classList.remove('on'); }
+function renderSearch() {
+  const qq = norm($('q').value); $('sbox').classList.toggle('on', !!qq);
+  if (!qq || currentView !== 'map') { closeSearch(); return; }
+  const hs = sorted().filter(h => norm(h.name).includes(qq)).sort((a, b) => norm(a.name).startsWith(qq) ? -1 : norm(b.name).startsWith(qq) ? 1 : 0);
+  $('sres').innerHTML = hs.length ? hs.slice(0, 50).map(h => `<button class="hrow" data-h="${esc(h.id)}" data-p="${esc(h.locs[0] || '')}">${av(h)}<div><div class="nm">${esc(h.name)}</div><div class="lc">${esc(h.locs.map(plName).join(' · ') || L('Geen plek'))}</div></div><span class="go">${h.locs.length ? L('Toon') : L('Info')}</span></button>`).join('') : '<p>' + L('Geen paard met die naam.') + '</p>';
+  $('sres').classList.add('on');
+}
+$('sres').addEventListener('click', e => { const b = e.target.closest('.hrow'); if (!b) return; if (b.dataset.p) showOnMap(b.dataset.h, b.dataset.p); else { closeSearch(); openHorse(b.dataset.h); } });
+$('q').addEventListener('input', () => { renderAll(); });
+$('q').addEventListener('focus', renderSearch);
+$('q').addEventListener('keydown', e => { if (e.key === 'Enter') { const f = $('sres').querySelector('.hrow'); if (f) f.click(); $('q').blur(); } });
+$('qx').onclick = () => { $('q').value = ''; renderAll(); closeSearch(); };
+
+/* ---------- views ---------- */
+let currentView = 'map';
+function setView(v) { currentView = v; for (const b of $('tabs').children) b.classList.toggle('on', b.dataset.v === v); for (const s of document.querySelectorAll('.view')) s.classList.toggle('on', s.id === 'v-' + v); if (v !== 'map') closeSearch(); }
+$('tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { setView(b.dataset.v); renderSearch(); } });
+
+function renderAll() { const bp = byPlace(); renderMap(bp); renderStal(bp); renderList(); renderSearch(); }
+let syncTxt = 'Laden…';
+function setSync(ok, txt) { syncTxt = txt; $('sync').classList.toggle('ok', ok); $('sync').querySelector('span').textContent = L(txt); }
+
+addEventListener('claude:export', e => e.detail.setRows('#list', sorted().map(h => ({Paard: h.name, Plek: h.locs.map(plName).join(', '), ...Object.fromEntries(FIELDS.map(([k, l]) => [l, (h.t || {})[k] || '']))}))));
+
+/* ---------- language ---------- */
+function applyLang() {
+  document.documentElement.lang = LANG; $('sub').textContent = L('Stallen');
+  $('q').placeholder = L('Zoek paard…'); $('q').setAttribute('aria-label', L('Zoek paard'));
+  $('qx').setAttribute('aria-label', L('Wissen')); $('zin').setAttribute('aria-label', L('Inzoomen')); $('zout').setAttribute('aria-label', L('Uitzoomen'));
+  for (const b of $('tabs').children) b.textContent = L({map: 'Plattegrond', stal: 'Stallen', paard: 'Paarden'}[b.dataset.v]);
+  $('bcancel').textContent = L('Annuleer'); $('tundo').textContent = L('Ongedaan maken');
+  $('lang').textContent = LANG.toUpperCase(); $('lang').setAttribute('aria-label', L('Taal') + ': ' + LANG.toUpperCase());
+  $('sync').querySelector('span').textContent = L(syncTxt);
+  drawZones(); renderAll();
+  if (pick) $('btext').textContent = L('{n}: tik op een plek om te verplaatsen, of op een ander paard om te wisselen.', {n: H[pick.hid].name});
+  if (sheetFor && H[sheetFor] && !document.querySelector('#edf')) openHorse(sheetFor);
+}
+$('lang').onclick = () => { LANG = LANGS[(LANGS.indexOf(LANG) + 1) % LANGS.length]; try { localStorage.setItem('lt-lang', LANG); } catch (e) {} applyLang(); };
+
+/* ---------- boot ---------- */
+loadLocal(); buildStructs(); applyLang();
+requestAnimationFrame(() => { const r = vp.getBoundingClientRect(); flyTo(420, 0, Math.min(420, r.width), 500, Math.max(.6, Math.min(1, r.width / 460))); });
+setSync(false, 'Dit apparaat');
+loadLocalPhotos().then(() => { if (mode === 'local') renderAll(); });
+
+const CFG = window.STAL_CONFIG || {};
+function rowToHorse(x) { return {id: String(x.id), name: String(x.name || x.id), locs: Array.isArray(x.locs) ? x.locs.filter(l => typeof l === 'string') : [], t: x.t && typeof x.t === 'object' ? {...x.t} : {}, ph: x.ph && typeof x.ph === 'object' ? {...x.ph} : null}; }
+async function sbStart() {
+  setSync(false, 'Laden…');
+  const {data, error} = await sb.from('horses').select('*');
+  if (error) { setSync(false, 'Fout bij laden'); toast(L('Laden mislukt: ') + error.message, false); return; }
+  const n = {}; for (const r of data) n[r.id] = rowToHorse(r); H = n; mode = 'sb'; setSync(true, 'Gedeeld'); renderAll();
+  if (!data.length) openSheet(`<h3>${L('Database is nog leeg')}</h3><div class="sub">${L('Laad eenmalig de {c} paarden en stallen uit de spreadsheet.', {c: D.horses.length})}</div><div class="row"><button class="btn acc" id="seedgo">${L('Startgegevens laden')}</button></div>`), $('seedgo').onclick = async () => {
+    $('seedgo').disabled = true; $('seedgo').textContent = L('Bezig…');
+    const rows = D.horses.map(h => ({id: h.id, name: h.name, locs: h.locs, t: h.t || {}, ph: null, upd: Date.now()}));
+    const {error: e2} = await sb.from('horses').upsert(rows);
+    if (e2) { $('seedgo').textContent = L('Mislukt: ') + e2.message; return; }
+    for (const r of rows) H[r.id] = rowToHorse(r); closeSheet(); renderAll(); toast(L('Alle paarden zijn geladen'), false);
+  };
+  sb.channel('horses-live').on('postgres_changes', {event: '*', schema: 'public', table: 'horses'}, p => {
+    if (p.eventType === 'DELETE') { delete H[p.old.id]; } else if (p.new && p.new.id) { H[p.new.id] = rowToHorse(p.new); }
+    renderAll(); if (sheetFor && H[sheetFor] && !document.querySelector('#edf')) { const k = $('sheet').scrollTop; openHorse(sheetFor); $('sheet').scrollTop = k; }
+  }).subscribe(s => setSync(s === 'SUBSCRIBED', s === 'SUBSCRIBED' ? 'Gedeeld' : 'Verbinden…'));
+}
+function loginForm(msg) {
+  openSheet(`<h3>${L('Inloggen')}</h3><div class="sub">${L('Log één keer in op dit toestel om de stal te bekijken en te wijzigen.')}</div>
+    <form class="ed" id="lf"><label for="l-mail">${L('E-mail')}</label><input id="l-mail" type="email" autocomplete="username" required>
+    <label for="l-pw">${L('Wachtwoord')}</label><input id="l-pw" type="password" autocomplete="current-password" required>
+    ${msg ? `<p class="note" style="color:#c0392b">${esc(msg)}</p>` : ''}
+    <div class="row"><button class="btn pri" type="submit">${L('Inloggen')}</button></div></form>`);
+  $('scrim').onclick = null;
+  $('lf').addEventListener('submit', async e => { e.preventDefault(); const {error} = await sb.auth.signInWithPassword({email: $('l-mail').value.trim(), password: $('l-pw').value}); if (error) return loginForm(L('Inloggen mislukt: controleer e-mail en wachtwoord.')); $('scrim').onclick = closeSheet; closeSheet(); sbStart(); });
+}
+window.stalLogout = async () => { if (sb) { await sb.auth.signOut(); location.reload(); } };
+if (CFG.url && CFG.key && window.supabase) {
+  sb = window.supabase.createClient(CFG.url, CFG.key, {auth: {persistSession: true, autoRefreshToken: true}});
+  H = {}; renderAll(); setSync(false, 'Inloggen');
+  sb.auth.getSession().then(({data}) => data.session ? sbStart() : loginForm());
+}
+
+(async () => {
+  if (sb || !window.claude || !claude.use) return;
+  setSync(false, 'Verbinden…');
+  try { assets = await claude.use('assets'); } catch (e) { assets = null; }
+  let d = null; try { d = await claude.use('db'); } catch (e) {}
+  if (!d) { setSync(false, 'Dit apparaat'); return; }
+  db = d;
+  const timer = setTimeout(() => setSync(false, 'Geen verbinding'), 10000);
+  db.collection('horses').onSnapshot(snap => {
+    if (snap.empty) { if (!snap.metadata.fromCache) { clearTimeout(timer); setSync(false, 'Gedeelde lijst leeg'); } return; }
+    if (!snap.metadata.fromCache) clearTimeout(timer);
+    const n = {}; for (const doc of snap.docs) { const x = doc.data(); n[doc.id] = {id: doc.id, name: String(x.name || doc.id), locs: Array.isArray(x.locs) ? x.locs.filter(l => typeof l === 'string') : [], t: x.t && typeof x.t === 'object' ? {...x.t} : {}, ph: x.ph && typeof x.ph === 'object' ? {...x.ph} : null}; }
+    H = n; mode = 'db'; setSync(!snap.metadata.fromCache, snap.metadata.fromCache ? 'Bijwerken…' : 'Gedeeld');
+    renderAll(); if (sheetFor && H[sheetFor] && !document.querySelector('#edf')) { const keep = $('sheet').scrollTop; openHorse(sheetFor); $('sheet').scrollTop = keep; }
+  }, err => { clearTimeout(timer); setSync(false, 'Offline'); });
+})();
+}
+
+</script>
+</body>
+</html>
