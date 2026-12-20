@@ -16,6 +16,7 @@ let H = {};            // id -> horse {id,name,locs,t,ph}
 let mode = 'local';    // 'local' | 'db'
 let db = null, assets = null, sb = null;
 let undoOps = null;
+let canEdit = true;    // false = alleen kijken (Supabase-rol)
 let pick = null;       // {hid, from}
 const urls = {};       // hid -> {f,th} object URLs (local mode photos)
 
@@ -67,6 +68,7 @@ function shrink(file, max, q) {
 }
 let photoFor = null;
 $('file').addEventListener('change', async e => {
+  if (!canEdit) { e.target.value = ''; return; }
   const f = e.target.files[0]; e.target.value = ''; const h = H[photoFor]; if (!f || !h) return;
   toast(L('Foto verwerken…'), false);
   try {
@@ -157,7 +159,7 @@ vp.addEventListener('wheel', e => { if (e.ctrlKey || e.metaKey) { e.preventDefau
 let press = null, suppressClick = false;
 function cancelPress() { if (press) clearTimeout(press.t); press = null; }
 document.addEventListener('pointerdown', e => {
-  const c = e.target.closest('.hc'); if (!c || pick) return;
+  const c = e.target.closest('.hc'); if (!c || pick || !canEdit) return;
   press = {x: e.clientX, y: e.clientY, t: setTimeout(() => { press = null; suppressClick = true; if (navigator.vibrate) try { navigator.vibrate(25); } catch (er) {} startPick(c.dataset.h, c.dataset.p); }, 480)};
 });
 document.addEventListener('pointermove', e => { if (press && Math.hypot(e.clientX - press.x, e.clientY - press.y) > 9) cancelPress(); });
@@ -168,7 +170,7 @@ document.addEventListener('contextmenu', e => { if (e.target.closest('.hc')) e.p
 function onTap(e) {
   if (suppressClick) { suppressClick = false; return; }
   const c = e.target.closest('.hc'), p = e.target.closest('[data-p]');
-  if (pick) {
+  if (pick && canEdit) {
     if (c && !(c.dataset.h === pick.hid && c.dataset.p === pick.from)) return pick.from ? doSwap(pick.hid, pick.from, c.dataset.h, c.dataset.p) : doMove(pick.hid, null, c.dataset.p);
     if (p) return doMove(pick.hid, pick.from, p.dataset.p);
     return;
@@ -182,6 +184,7 @@ $('stal').addEventListener('click', onTap);
 /* ---------- moves ---------- */
 function snapshot(ids) { return ids.filter(Boolean).map(id => ({id, locs: [...H[id].locs]})); }
 function startPick(hid, from) {
+  if (!canEdit) return;
   closeSheet(); pick = {hid, from: from || null};
   document.body.classList.add('pick');
   $('btext').textContent = L('{n}: tik op een plek om te verplaatsen, of op een ander paard om te wisselen.', {n: H[hid].name});
@@ -257,7 +260,7 @@ function openPlace(pid) {
   openSheet(`<h3>${esc(plName(pid))}</h3><div class="sub">${hs.length ? L(hs.length === 1 ? '{c} paard' : '{c} paarden', {c: hs.length}) : L('Leeg')}${p.note ? ' · ' + esc(p.note) : ''}</div>
     ${hs.map(h => hrow(h, false)).join('')}
     <div class="row"><button class="btn acc" data-a="putpick" data-p="${esc(pid)}">${L('Paard hierheen zetten')}</button></div>
-    <p class="note">${L('Tip: houd een paard op de kaart even ingedrukt om het meteen te verplaatsen of te wisselen.')}</p>`);
+    <p class="note ro-hide">${L('Tip: houd een paard op de kaart even ingedrukt om het meteen te verplaatsen of te wisselen.')}</p>`);
 }
 function openPutHere(pid) {
   openSheet(`<h3>${esc(L('Wie moet naar {p}?', {p: plName(pid)}))}</h3>
@@ -269,6 +272,7 @@ function openPutHere(pid) {
 }
 $('sheet').addEventListener('click', e => {
   const b = e.target.closest('[data-a]'); if (!b) return; const a = b.dataset.a, hid = sheetFor;
+  if (!canEdit && !['show', 'back', 'close', 'open'].includes(a)) return;
   if (a === 'photo') { photoFor = hid; return; }
   if (a === 'move') return startPick(hid, b.dataset.p || null);
   if (a === 'show') { closeSheet(); return showOnMap(hid, b.dataset.p); }
@@ -365,8 +369,11 @@ async function sbStart() {
   setSync(false, 'Laden…');
   const {data, error} = await sb.from('horses').select('*');
   if (error) { setSync(false, 'Fout bij laden'); toast(L('Laden mislukt: ') + error.message, false); return; }
+  const role = await sb.rpc('is_editor');
+  canEdit = !role.error && role.data === true; document.body.classList.toggle('ro', !canEdit);
   const n = {}; for (const r of data) n[r.id] = rowToHorse(r); H = n; mode = 'sb'; setSync(true, 'Gedeeld'); renderAll();
-  if (!data.length) openSheet(`<h3>${L('Database is nog leeg')}</h3><div class="sub">${L('Laad eenmalig de {c} paarden en stallen uit de spreadsheet.', {c: D.horses.length})}</div><div class="row"><button class="btn acc" id="seedgo">${L('Startgegevens laden')}</button></div>`), $('seedgo').onclick = async () => {
+  if (!canEdit) toast(L('Je kunt alleen kijken. Wijzigen kan alleen een beheerder.'), false);
+  if (!data.length && canEdit) openSheet(`<h3>${L('Database is nog leeg')}</h3><div class="sub">${L('Laad eenmalig de {c} paarden en stallen uit de spreadsheet.', {c: D.horses.length})}</div><div class="row"><button class="btn acc" id="seedgo">${L('Startgegevens laden')}</button></div>`), $('seedgo').onclick = async () => {
     $('seedgo').disabled = true; $('seedgo').textContent = L('Bezig…');
     const rows = D.horses.map(h => ({id: h.id, name: h.name, locs: h.locs, t: h.t || {}, ph: null, upd: Date.now()}));
     const {error: e2} = await sb.from('horses').upsert(rows);
@@ -376,7 +383,7 @@ async function sbStart() {
   sb.channel('horses-live').on('postgres_changes', {event: '*', schema: 'public', table: 'horses'}, p => {
     if (p.eventType === 'DELETE') { delete H[p.old.id]; } else if (p.new && p.new.id) { H[p.new.id] = rowToHorse(p.new); }
     renderAll(); if (sheetFor && H[sheetFor] && !document.querySelector('#edf')) { const k = $('sheet').scrollTop; openHorse(sheetFor); $('sheet').scrollTop = k; }
-  }).subscribe(s => setSync(s === 'SUBSCRIBED', s === 'SUBSCRIBED' ? 'Gedeeld' : 'Verbinden…'));
+  }).subscribe(s => setSync(s === 'SUBSCRIBED', s === 'SUBSCRIBED' ? (canEdit ? 'Gedeeld' : 'Alleen kijken') : 'Verbinden…'));
 }
 function loginForm(msg) {
   openSheet(`<h3>${L('Inloggen')}</h3><div class="sub">${L('Log één keer in op dit toestel om de stal te bekijken en te wijzigen.')}</div>

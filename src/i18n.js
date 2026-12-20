@@ -1,5 +1,6 @@
 const I18N = {
 es: {
+'Alleen kijken':'Solo ver','Je kunt alleen kijken. Wijzigen kan alleen een beheerder.':'Solo puedes ver. Solo un administrador puede hacer cambios.',
 'Onbekende plek':'Lugar desconocido','Geslacht':'Sexo','Type':'Tipo','Vachtkleur':'Capa','Benen':'Extremidades','Hoofd':'Cara','Kant manen':'Lado de la crin','Lichaam':'Cuerpo','Herkenning':'Para reconocerlo',
 'Merrie (femella)':'Hembra','Mannelijk (mascle)':'Macho','Rechts':'Derecha','Links':'Izquierda',
 'Opslaan mislukt: ':'Error al guardar: ','Verwijderen mislukt':'Error al eliminar','Kon foto niet verwerken':'No se pudo procesar la foto','Dit bestand is geen leesbare foto':'Este archivo no es una foto válida','Foto verwerken…':'Procesando foto…',"Je hebt geen rechten om foto's te uploaden":'No tienes permiso para subir fotos','Foto opgeslagen voor {n}':'Foto guardada para {n}','Uploaden mislukt':'Error al subir',
@@ -10,6 +11,7 @@ es: {
 'Plattegrond':'Plano','Stallen':'Boxes','Paarden':'Caballos','Ongedaan maken':'Deshacer','Inzoomen':'Acercar','Uitzoomen':'Alejar','Wissen':'Borrar','Taal':'Idioma'
 },
 ca: {
+'Alleen kijken':'Només veure','Je kunt alleen kijken. Wijzigen kan alleen een beheerder.':'Només pots veure. Només un administrador pot fer canvis.',
 'Onbekende plek':'Lloc desconegut','Geslacht':'Sexe','Type':'Tipus','Vachtkleur':'Capa','Benen':'Extremitats','Hoofd':'Cara','Kant manen':'Costat crinera','Lichaam':'Cos','Herkenning':'Per reconèixer-lo',
 'Merrie (femella)':'Femella','Mannelijk (mascle)':'Mascle','Rechts':'Dreta','Links':'Esquerra',
 'Opslaan mislukt: ':'Error en desar: ','Verwijderen mislukt':'Error en eliminar','Kon foto niet verwerken':"No s'ha pogut processar la foto",'Dit bestand is geen leesbare foto':'Aquest fitxer no és una foto vàlida','Foto verwerken…':'Processant la foto…',"Je hebt geen rechten om foto's te uploaden":'No tens permís per pujar fotos','Foto opgeslagen voor {n}':'Foto desada per a {n}','Uploaden mislukt':'Error en pujar',
@@ -20,6 +22,7 @@ ca: {
 'Plattegrond':'Mapa','Stallen':'Quadres','Paarden':'Cavalls','Ongedaan maken':'Desfer','Inzoomen':'Apropar','Uitzoomen':'Allunyar','Wissen':'Esborrar','Taal':'Idioma'
 },
 en: {
+'Alleen kijken':'View only','Je kunt alleen kijken. Wijzigen kan alleen een beheerder.':'You can only view. Only an administrator can make changes.',
 'Onbekende plek':'Unknown place','Geslacht':'Sex','Type':'Type','Vachtkleur':'Coat','Benen':'Legs','Hoofd':'Face','Kant manen':'Mane side','Lichaam':'Body','Herkenning':'How to recognise',
 'Merrie (femella)':'Mare','Mannelijk (mascle)':'Male','Rechts':'Right','Links':'Left',
 'Opslaan mislukt: ':'Saving failed: ','Verwijderen mislukt':'Deleting failed','Kon foto niet verwerken':'Could not process the photo','Dit bestand is geen leesbare foto':'This file is not a readable photo','Foto verwerken…':'Processing photo…',"Je hebt geen rechten om foto's te uploaden":"You don't have permission to upload photos",'Foto opgeslagen voor {n}':'Photo saved for {n}','Uploaden mislukt':'Upload failed',
