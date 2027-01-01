@@ -39,12 +39,8 @@ nav.tabs button.on{color:var(--brand2);border-top-color:var(--acc)}
 .zones button i{width:12px;height:12px;border-radius:3px;display:inline-block}
 #vp{flex:1;overflow:auto;position:relative;background:var(--map);touch-action:pan-x pan-y;overscroll-behavior:contain}
 #mapin{position:relative}
+#canvas>svg{position:absolute;left:0;top:0;display:block;pointer-events:none;user-select:none;-webkit-user-select:none}
 #canvas{position:absolute;left:0;top:0;transform-origin:0 0;color:#1b211d}
-.st{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;font-weight:600;color:#6f6a5c;border:1px solid #d8d2c2;background:#fffdf7;padding:2px;overflow:hidden;line-height:1.1;text-transform:none}
-.st.pista{background:#efe6d2;border-color:#d9ccae;font-size:20px;font-weight:800;color:#a2916b;letter-spacing:.02em}
-.st.oval{border-radius:50%;background:#e8efe0;border-color:#c7d4b8}
-.st.road{background:#cfcac0;border:0}
-.st.hdr{font-size:12px;font-weight:800;color:#24402f;border:0;background:transparent;z-index:1}
 .pl{position:absolute;border:1.5px solid rgba(36,64,47,.35);border-radius:4px;padding:2px 2px 2px 2px;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:2px;overflow:hidden;cursor:pointer}
 .pl .no{position:absolute;left:1px;top:0;font-size:8px;font-weight:700;color:rgba(27,33,29,.55);pointer-events:none}
 .pl.empty{background-image:repeating-linear-gradient(135deg,transparent 0 5px,rgba(255,255,255,.45) 5px 9px)}

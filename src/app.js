@@ -94,10 +94,9 @@ $('file').addEventListener('change', async e => {
 /* ---------- map ---------- */
 let scale = 1;
 const vp = $('vp'), canvas = $('canvas'), mapin = $('mapin');
-function rgb(s) { return s ? 'rgb(' + s + ')' : ''; }
 function buildStructs() {
   canvas.style.width = D.W + 'px'; canvas.style.height = D.H + 'px';
-  canvas.innerHTML = D.structs.map(s => `<div class="st ${s.k}" style="left:${s.x}px;top:${s.y}px;width:${s.w}px;height:${s.h}px;${s.bg && s.k !== 'hdr' ? 'background:' + rgb(s.bg) + ';' : ''}">${s.k === 'road' ? '' : esc(s.t)}</div>`).join('') + '<div id="pls"></div>';
+  canvas.innerHTML = window.MAPSVG + '<div id="pls"></div>';
 }
 function chip(h, pid, cls) {
   const u = pic(h);
@@ -116,7 +115,7 @@ function renderMap(bp) {
   }).join('');
 }
 function setScale(s, cx, cy) {
-  s = Math.max(.25, Math.min(2.6, s));
+  s = Math.max(.12, Math.min(2.6, s));
   const r = vp.getBoundingClientRect();
   if (cx == null) { cx = r.width / 2; cy = r.height / 2; }
   const ux = (vp.scrollLeft + cx) / scale, uy = (vp.scrollTop + cy) / scale;
@@ -146,7 +145,7 @@ $('zin').onclick = () => setScale(scale * 1.35);
 $('zout').onclick = () => setScale(scale / 1.35);
 function drawZones() { $('zones').innerHTML = D.groups.filter(g => g.id !== 'cross').map(g => `<button data-g="${g.id}"><i style="background:${g.color}"></i>${esc(g.name)}</button>`).join('') + `<button data-g="all">${L('Alles')}</button>`; }
 drawZones();
-$('zones').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.g === 'all') { const r = vp.getBoundingClientRect(); setScale(Math.min(r.width / D.W, r.height / D.H)); vp.scrollTo(0, 0); } else if (b.dataset.g === 'pcross') { const ps = D.places.filter(p => p.g === 'pcross' || p.g === 'cross'); const x0 = Math.min(...ps.map(p => p.x)), y0 = Math.min(...ps.map(p => p.y)); flyTo(x0, y0, Math.max(...ps.map(p => p.x + p.w)) - x0, 460, .9); } else zone(b.dataset.g); });
+$('zones').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.g === 'all') { const r = vp.getBoundingClientRect(); setScale(Math.min(r.width / D.W, r.height / D.H)); vp.scrollTo(0, 0); } else if (b.dataset.g === 'pcross') { const ps = D.places.filter(p => p.g === 'pcross' || p.g === 'cross'); const x0 = Math.min(...ps.map(p => p.x)), y0 = Math.min(...ps.map(p => p.y)); flyTo(x0, y0, Math.max(...ps.map(p => p.x + p.w)) - x0, 460, .72); } else zone(b.dataset.g); });
 // pinch zoom
 let pinch = null;
 const dist = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
@@ -370,7 +369,7 @@ $('lang').onclick = () => { LANG = LANGS[(LANGS.indexOf(LANG) + 1) % LANGS.lengt
 
 /* ---------- boot ---------- */
 loadLocal(); buildStructs(); applyLang();
-requestAnimationFrame(() => { const r = vp.getBoundingClientRect(); flyTo(420, 0, Math.min(420, r.width), 500, Math.max(.6, Math.min(1, r.width / 460))); });
+requestAnimationFrame(() => { const r = vp.getBoundingClientRect(); flyTo(630, 450, Math.min(420, r.width), 500, Math.max(.6, Math.min(1, r.width / 460))); });
 setSync(false, 'Dit apparaat');
 loadLocalPhotos().then(() => { if (mode === 'local') renderAll(); });
 

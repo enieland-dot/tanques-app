@@ -1,0 +1,429 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:i="http://ns.adobe.com/AdobeIllustrator/10.0/" version="1.1" width="2254px" height="3415px" viewBox="0 0 2254 3415">
+<g id="Achtergrond" i:layer="yes"><rect id="ondergrond" width="2254" height="3415" fill="#f7f5ef"/></g>
+<g id="Omgeving" i:layer="yes">
+<path id="akker-1" d="M1048.8 278.3L1430.6 278.3L1430.6 1219.0L1288.0 1242.0L1092.5 1338.6L1048.8 1338.6Z" fill="#ece8d6"/>
+<path id="akker-2" d="M1012.0 0.0L1430.6 0.0L1430.6 184.0L1012.0 184.0Z" fill="#ece8d6"/>
+<path id="akker-3" d="M786.6 1603.1L993.6 1506.5L993.6 2484.0L816.5 2484.0Z" fill="#e4ead4"/>
+<path id="akker-4" d="M1039.6 1449.0L1127.0 1386.9L1311.0 1299.5L1306.4 2576.0L1071.8 2576.0Z" fill="#e4ead4"/>
+<path id="akker-5" d="M855.6 2679.5L1292.6 2679.5L1292.6 3415.5L892.4 3415.5Z" fill="#e4ead4"/>
+<path id="akker-6" d="M2139.0 1207.5L2254.0 1253.5L2254.0 1736.5L2134.4 2955.5L2028.6 2955.5Z" fill="#e4ead4"/>
+<rect id="espai-botanic" x="59.8" y="531.3" width="448.5" height="625.6" rx="10" fill="#d5e3c6" stroke="#a9c193" stroke-width="5"/>
+<ellipse id="vijver" cx="287.5" cy="892.4" rx="62.1" ry="89.7" fill="#a9cfd6"/>
+<path id="haag-vies" d="M1552.5 0.0C1553.7 70.9 1558.2 304.8 1559.4 425.5C1560.6 546.2 1559.4 674.7 1559.4 724.5" fill="none" stroke="#b5cba2" stroke-width="59.8" stroke-linecap="round"/>
+<path id="haag-ponis" d="M1513.4 862.5C1513.4 904.7 1513.4 1021.6 1513.4 1115.5C1513.4 1209.4 1513.4 1374.2 1513.4 1426.0" fill="none" stroke="#b5cba2" stroke-width="25.3" stroke-linecap="round"/>
+<path id="haag-nau" d="M1909.0 1161.5C1909.0 1212.1 1909.0 1414.5 1909.0 1465.1" fill="none" stroke="#b5cba2" stroke-width="20.7" stroke-linecap="round"/>
+<g id="noordpijl"><path transform="translate(103.5 138.0) rotate(45)" d="M0 -42L16 20L0 8L-16 20Z" fill="#24402f"/></g>
+</g>
+<g id="Paden" i:layer="yes">
+<path id="weg-toegang" d="M2007.9 -23.0C2007.5 51.8 2006.0 293.2 2005.6 425.5C2005.2 557.8 1996.8 684.2 2005.6 770.5C2014.4 856.8 2030.5 893.2 2058.5 943.0C2086.5 992.8 2137.1 1035.0 2173.5 1069.5C2209.9 1104.0 2259.8 1136.6 2277.0 1150.0" fill="none" stroke="#c9c5bd" stroke-width="46.0" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="weg-hoofdpad" d="M1465.1 1230.5C1439.4 1235.9 1375.0 1238.9 1311.0 1262.7C1247.0 1286.5 1153.8 1334.0 1081.0 1373.1C1008.2 1412.2 926.9 1461.3 874.0 1497.3C821.1 1533.3 785.1 1557.1 763.6 1589.3C742.1 1621.5 748.3 1646.8 745.2 1690.5C742.1 1734.2 742.1 1771.0 745.2 1851.5C748.3 1932.0 756.7 2054.7 763.6 2173.5C770.5 2292.3 776.6 2422.7 786.6 2564.5C796.6 2706.3 811.1 2878.8 823.4 3024.5C835.7 3170.2 854.1 3369.5 860.2 3438.5" fill="none" stroke="#c9c5bd" stroke-width="34.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="pad-ponis" d="M1465.1 770.5C1465.9 808.8 1469.7 923.8 1469.7 1000.5C1469.7 1077.2 1463.9 1165.3 1465.1 1230.5C1466.2 1295.7 1472.8 1337.8 1476.6 1391.5C1480.4 1445.2 1486.2 1525.7 1488.1 1552.5" fill="none" stroke="#d3cbbb" stroke-width="27.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="pad-parking-ponis" d="M1465.1 782.0C1485.4 785.5 1536.0 788.5 1587.0 802.7C1638.0 816.9 1717.3 845.6 1771.0 867.1C1824.7 888.6 1868.8 911.2 1909.0 931.5C1949.2 951.8 1983.8 979.4 2012.5 989.0C2041.2 998.6 2070.0 989.0 2081.5 989.0" fill="none" stroke="#d3cbbb" stroke-width="25.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="pad-nau" d="M2012.5 989.0C2027.8 1006.2 2083.4 1040.8 2104.5 1092.5C2125.6 1144.2 2132.5 1230.5 2139.0 1299.5C2145.5 1368.5 2142.8 1443.2 2143.6 1506.5C2144.4 1569.8 2143.6 1650.2 2143.6 1679.0" fill="none" stroke="#d3cbbb" stroke-width="20.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="pad-gebouwen" d="M1488.1 1552.5C1488.9 1571.7 1492.3 1587.0 1492.7 1667.5C1493.1 1748.0 1491.6 1912.8 1490.4 2035.5C1489.2 2158.2 1486.6 2342.2 1485.8 2403.5" fill="none" stroke="#d3cbbb" stroke-width="25.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="pad-escola" d="M1485.8 2403.5C1485.0 2438.0 1482.0 2501.2 1481.2 2610.5C1480.4 2719.8 1481.2 2984.2 1481.2 3059.0" fill="none" stroke="#d3cbbb" stroke-width="20.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="pad-pista-ponis" d="M1492.7 1662.9C1523.8 1662.9 1619.2 1661.0 1679.0 1662.9C1738.8 1664.8 1811.6 1670.6 1851.5 1674.4C1891.4 1678.2 1907.1 1684.0 1918.2 1685.9" fill="none" stroke="#d3cbbb" stroke-width="32.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="pad-potrera" d="M1918.2 1685.9C1919.0 1702.0 1921.3 1745.3 1922.8 1782.5C1924.3 1819.7 1925.1 1866.5 1927.4 1909.0C1929.7 1951.5 1935.1 2016.3 1936.6 2037.8" fill="none" stroke="#d3cbbb" stroke-width="20.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="pad-akkers" d="M1067.2 1382.3C1059.5 1399.2 1030.0 1413.0 1021.2 1483.5C1012.4 1554.0 1014.7 1690.5 1014.3 1805.5C1013.9 1920.5 1013.9 2054.7 1018.9 2173.5C1023.9 2292.3 1033.9 2443.4 1044.2 2518.5C1054.5 2593.6 1040.4 2606.3 1081.0 2624.3C1121.6 2642.3 1248.1 2613.6 1288.0 2626.6C1327.9 2639.6 1314.8 2628.5 1320.2 2702.5C1325.6 2776.5 1319.4 2947.8 1320.2 3070.5C1321.0 3193.2 1324.0 3377.2 1324.8 3438.5" fill="none" stroke="#d3cbbb" stroke-width="20.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="pad-pista-salt" d="M48.3 517.5C47.9 578.8 46.0 770.5 46.0 885.5C46.0 1000.5 47.1 1092.5 48.3 1207.5C49.4 1322.5 51.8 1470.1 52.9 1575.5C54.0 1680.9 53.3 1748.0 55.2 1840.0C57.1 1932.0 54.4 2064.2 64.4 2127.5C74.4 2190.8 79.7 2201.9 115.0 2219.5C150.3 2237.1 242.3 2206.5 276.0 2233.3C309.7 2260.1 310.5 2333.0 317.4 2380.5C324.3 2428.0 317.4 2495.5 317.4 2518.5" fill="none" stroke="#d3cbbb" stroke-width="25.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="pad-espai-botanic" d="M48.3 512.9C86.2 511.4 191.3 507.5 276.0 503.7C360.7 499.9 509.8 492.2 556.6 489.9" fill="none" stroke="#d3cbbb" stroke-width="25.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="pad-aules" d="M556.6 489.9C560.0 498.3 573.8 497.6 577.3 540.5C580.8 583.4 577.3 713.0 577.3 747.5" fill="none" stroke="#d3cbbb" stroke-width="29.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="pad-aules-salt" d="M48.3 1200.6C97.8 1200.2 249.6 1203.3 345.0 1198.3C440.4 1193.3 562.0 1169.9 621.0 1170.7C680.0 1171.5 682.7 1177.6 699.2 1202.9C715.7 1228.2 716.5 1279.6 719.9 1322.5C723.3 1365.4 717.2 1412.6 719.9 1460.5C722.6 1508.4 733.3 1585.1 736.0 1610.0" fill="none" stroke="#d3cbbb" stroke-width="20.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="pad-cross" d="M317.4 2509.3C341.2 2510.1 436.2 2439.5 460.0 2513.9C483.8 2588.3 460.0 2820.6 460.0 2955.5C460.0 3090.4 460.0 3262.2 460.0 3323.5" fill="none" stroke="#d3cbbb" stroke-width="20.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="pad-pcross" d="M623.3 2550.7C623.3 2678.7 623.3 3190.9 623.3 3318.9" fill="none" stroke="#d3cbbb" stroke-width="18.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="pad-pcross-weg" d="M464.6 2511.6C490.7 2508.9 569.6 2499.3 621.0 2495.5C672.4 2491.7 747.5 2489.8 772.8 2488.6" fill="none" stroke="#d3cbbb" stroke-width="20.7" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="Parkeren" i:layer="yes">
+<path id="parking-granja" d="M1748.0 0.0L1904.4 0.0L1936.6 310.5L1973.4 425.5L1973.4 897.0L1913.6 903.9L1784.8 834.9L1761.8 425.5Z" fill="#e3d6c8" stroke="#cbbcab" stroke-linejoin="round" stroke-width="2"/>
+<path id="parkeervakken" d="M1775.6 494.5h36.8M1775.6 517.5h36.8M1775.6 540.5h36.8M1775.6 563.5h36.8M1775.6 586.5h36.8M1775.6 609.5h36.8M1775.6 632.5h36.8M1775.6 655.5h36.8M1775.6 678.5h36.8M1775.6 701.5h36.8M1775.6 724.5h36.8M1775.6 747.5h36.8M1775.6 770.5h36.8M1775.6 793.5h36.8M1775.6 816.5h36.8M1899.8 494.5h36.8M1899.8 517.5h36.8M1899.8 540.5h36.8M1899.8 563.5h36.8M1899.8 586.5h36.8M1899.8 609.5h36.8M1899.8 632.5h36.8M1899.8 655.5h36.8M1899.8 678.5h36.8M1899.8 701.5h36.8M1899.8 724.5h36.8M1899.8 747.5h36.8M1899.8 770.5h36.8M1899.8 793.5h36.8M1899.8 816.5h36.8" fill="none" stroke="#fff" stroke-width="2"/>
+<rect id="parking" fill="#fffdf7" stroke="#d8d2c2" x="1702.0" y="1704.3" width="165.6" height="46.0" rx="0"/>
+</g>
+<g id="Pistes" i:layer="yes">
+<rect id="pista-salt" fill="#efe6d2" stroke="#d9ccae" x="80.5" y="1242.0" width="618.7" height="577.3" rx="24"/>
+<rect id="pista-ponis" fill="#efe6d2" stroke="#d9ccae" x="1547.9" y="1460.5" width="319.7" height="165.6" rx="60"/>
+<rect id="pista-poltres" fill="#efe6d2" stroke="#d9ccae" x="1518.0" y="2058.5" width="529.0" height="331.2" rx="24"/>
+<rect id="cross" fill="#efe6d2" stroke="#d9ccae" x="253.0" y="2546.1" width="119.6" height="82.8" rx="24"/>
+<path id="pista-doma" fill="#efe6d2" stroke="#d9ccae" stroke-linejoin="round" d="M1616.9 2421.9L1973.4 2421.9L2001.0 2449.5L1964.2 3019.9L1904.4 3075.1L1656.0 3082.0L1610.0 3038.3Z"/>
+<ellipse id="futura-potrera-ovalada" fill="#e8efe0" stroke="#c7d4b8" cx="350.8" cy="2029.8" rx="143.8" ry="132.2"/>
+<ellipse id="potrera" fill="#e8efe0" stroke="#c7d4b8" cx="2019.4" cy="1805.5" rx="78.2" ry="78.2"/>
+<ellipse id="sinia" fill="#e8efe0" stroke="#c7d4b8" cx="2019.4" cy="1961.9" rx="59.8" ry="59.8"/>
+</g>
+<g id="Gebouwen" i:layer="yes">
+<rect id="aula-4" fill="#fffdf7" stroke="#d8d2c2" x="533.6" y="770.5" width="82.8" height="85.1" rx="0"/>
+<rect id="aula-3" fill="#fffdf7" stroke="#d8d2c2" x="533.6" y="855.6" width="82.8" height="69.0" rx="0"/>
+<rect id="aula-2" fill="#fffdf7" stroke="#d8d2c2" x="533.6" y="924.6" width="82.8" height="57.5" rx="0"/>
+<rect id="aula-1" fill="#fffdf7" stroke="#d8d2c2" x="533.6" y="982.1" width="82.8" height="69.0" rx="0"/>
+<rect id="magatzem" fill="#fffdf7" stroke="#d8d2c2" x="533.6" y="1051.1" width="82.8" height="59.8" rx="0"/>
+<rect id="gebouw" fill="#e5dfec" stroke="#d8d2c2" x="1334.0" y="1288.0" width="62.1" height="52.9" rx="0"/>
+<rect id="corral" fill="#fffdf7" stroke="#d8d2c2" x="1396.1" y="1288.0" width="71.3" height="52.9" rx="0"/>
+<rect id="piscina" fill="#9fc5e8" stroke="#d8d2c2" x="1371.9" y="1357.0" width="36.8" height="103.5" rx="0"/>
+<rect id="forratge" fill="#fff2cc" stroke="#d8d2c2" x="1955.0" y="1543.3" width="73.6" height="101.2" rx="0"/>
+<rect id="femer" fill="#d0b76a" stroke="#d8d2c2" x="2028.6" y="1543.3" width="87.4" height="101.2" rx="0"/>
+<rect id="casa-anna" fill="#fffdf7" stroke="#d8d2c2" x="1371.9" y="1478.9" width="95.4" height="124.2" rx="0"/>
+<rect id="aula-biblioteca" fill="#fffdf7" stroke="#d8d2c2" x="1876.8" y="1552.5" width="64.4" height="78.2" rx="0"/>
+<rect id="magatzem-2" fill="#fffdf7" stroke="#d8d2c2" x="1334.0" y="1603.1" width="37.9" height="56.0" rx="0"/>
+<rect id="aula-lavoratori" fill="#fffdf7" stroke="#d8d2c2" x="1371.9" y="1603.1" width="95.4" height="128.8" rx="0"/>
+<rect id="magatzem-3" fill="#fffdf7" stroke="#d8d2c2" x="1334.0" y="1659.1" width="37.9" height="72.8" rx="0"/>
+<rect id="viruta" fill="#ede6d7" stroke="#d8d2c2" x="1955.0" y="1649.1" width="161.0" height="55.2" rx="0"/>
+<rect id="guadarnes" fill="#daeef3" stroke="#d8d2c2" x="621.0" y="2384.3" width="87.4" height="44.1" rx="0"/>
+<rect id="pati" fill="#fffdf7" stroke="#d8d2c2" x="1334.0" y="1759.5" width="37.9" height="241.5" rx="0"/>
+<rect id="guadarnes-2" fill="#cccccc" stroke="#d8d2c2" x="1396.1" y="1759.5" width="71.3" height="56.2" rx="0"/>
+<rect id="magatzem-ferradors" fill="#fffdf7" stroke="#d8d2c2" x="533.6" y="2428.4" width="87.4" height="44.1" rx="0"/>
+<rect id="secretaria" fill="#f4cccc" stroke="#d8d2c2" x="1396.1" y="1871.8" width="71.3" height="44.9" rx="0"/>
+<rect id="direccio" fill="#f4cccc" stroke="#d8d2c2" x="1396.1" y="1916.8" width="71.3" height="28.1" rx="0"/>
+<rect id="wc" fill="#fffdf7" stroke="#d8d2c2" x="1396.1" y="1944.8" width="71.3" height="56.2" rx="0"/>
+<rect id="zona-preparacio-taes" fill="#fffdf7" stroke="#d8d2c2" x="1334.0" y="2001.0" width="133.4" height="137.5" rx="0"/>
+<rect id="aula-5" fill="#fffdf7" stroke="#d8d2c2" x="1371.9" y="2138.5" width="95.4" height="35.2" rx="0"/>
+<rect id="vestidors" fill="#fffdf7" stroke="#d8d2c2" x="1371.9" y="2173.7" width="95.4" height="34.4" rx="0"/>
+<rect id="sala-profes" fill="#f4cccc" stroke="#d8d2c2" x="1371.9" y="2208.1" width="95.4" height="34.4" rx="0"/>
+<rect id="zona-preparar-escola" fill="#fffdf7" stroke="#d8d2c2" x="1334.0" y="2256.3" width="62.1" height="303.6" rx="0"/>
+<rect id="guadarnes-3" fill="#fffdf7" stroke="#d8d2c2" x="1396.1" y="2298.5" width="71.3" height="261.4" rx="0"/>
+</g>
+<g id="Boxen_en_paddocks" i:layer="yes">
+<g id="zone-camp"><rect id="camp-6" x="644.0" y="506.0" width="202.4" height="89.7" rx="4" fill="#c9dcae" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="camp-5" x="644.0" y="595.7" width="202.4" height="386.4" rx="4" fill="#c9dcae" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="camp-4" x="740.6" y="982.1" width="105.8" height="397.9" rx="4" fill="#c9dcae" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="camp-3" x="740.6" y="1380.0" width="105.8" height="108.1" rx="4" fill="#c9dcae" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="camp-6b" x="846.4" y="506.0" width="142.6" height="89.7" rx="4" fill="#c9dcae" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="camp-5b" x="846.4" y="595.7" width="142.6" height="386.4" rx="4" fill="#c9dcae" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="camp-4b" x="846.4" y="982.1" width="142.6" height="236.9" rx="4" fill="#c9dcae" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="camp-4c" x="846.4" y="1219.0" width="142.6" height="103.5" rx="4" fill="#c9dcae" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="camp-2" x="846.4" y="1322.5" width="71.3" height="64.4" rx="4" fill="#c9dcae" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="camp-1" x="917.7" y="1322.5" width="71.3" height="64.4" rx="4" fill="#c9dcae" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/></g>
+<g id="zone-vies"><rect id="vies-1" x="1623.8" y="103.5" width="96.6" height="28.5" rx="4" fill="#f6c9a6" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="vies-2" x="1623.8" y="132.0" width="96.6" height="68.4" rx="4" fill="#f6c9a6" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="vies-3" x="1623.8" y="200.4" width="96.6" height="28.5" rx="4" fill="#f6c9a6" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="vies-4" x="1623.8" y="228.9" width="96.6" height="45.6" rx="4" fill="#f6c9a6" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="vies-5" x="1623.8" y="274.6" width="96.6" height="28.5" rx="4" fill="#f6c9a6" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="vies-6" x="1623.8" y="303.1" width="96.6" height="28.5" rx="4" fill="#f6c9a6" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="vies-7" x="1623.8" y="331.6" width="96.6" height="28.5" rx="4" fill="#f6c9a6" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="vies-8" x="1623.8" y="360.1" width="96.6" height="28.5" rx="4" fill="#f6c9a6" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="vies-9" x="1623.8" y="388.6" width="96.6" height="28.5" rx="4" fill="#f6c9a6" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="vies-10" x="1623.8" y="417.1" width="96.6" height="28.5" rx="4" fill="#f6c9a6" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="vies-11" x="1623.8" y="445.6" width="96.6" height="45.6" rx="4" fill="#f6c9a6" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="vies-12" x="1623.8" y="491.2" width="96.6" height="28.5" rx="4" fill="#f6c9a6" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="vies-13" x="1623.8" y="519.7" width="96.6" height="45.6" rx="4" fill="#f6c9a6" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="vies-14" x="1623.8" y="565.3" width="96.6" height="28.5" rx="4" fill="#f6c9a6" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="vies-15" x="1623.8" y="593.8" width="96.6" height="28.5" rx="4" fill="#f6c9a6" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="vies-16" x="1623.8" y="622.4" width="96.6" height="28.5" rx="4" fill="#f6c9a6" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="vies-17" x="1623.8" y="650.9" width="96.6" height="28.5" rx="4" fill="#f6c9a6" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="vies-18" x="1623.8" y="679.4" width="96.6" height="45.6" rx="4" fill="#f6c9a6" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="vies-19" x="1623.8" y="725.0" width="96.6" height="28.5" rx="4" fill="#f6c9a6" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="vies-20" x="1623.8" y="753.5" width="96.6" height="28.5" rx="4" fill="#f6c9a6" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/></g>
+<g id="zone-nau"><rect id="nau-1" x="1932.0" y="1143.1" width="83.7" height="34.6" rx="4" fill="#a9d6e5" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="nau-11" x="2015.7" y="1143.1" width="86.5" height="34.6" rx="4" fill="#a9d6e5" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="nau-2" x="1932.0" y="1177.7" width="83.7" height="34.6" rx="4" fill="#a9d6e5" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="nau-12" x="2015.7" y="1177.7" width="86.5" height="34.6" rx="4" fill="#a9d6e5" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="nau-3" x="1932.0" y="1212.3" width="83.7" height="34.6" rx="4" fill="#a9d6e5" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="nau-13" x="2015.7" y="1212.3" width="86.5" height="34.6" rx="4" fill="#a9d6e5" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="nau-4" x="1932.0" y="1246.9" width="83.7" height="34.6" rx="4" fill="#a9d6e5" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="nau-14" x="2015.7" y="1246.9" width="86.5" height="34.6" rx="4" fill="#a9d6e5" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="nau-5" x="1932.0" y="1281.4" width="83.7" height="34.6" rx="4" fill="#a9d6e5" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="nau-15" x="2015.7" y="1281.4" width="86.5" height="34.6" rx="4" fill="#a9d6e5" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="nau-6" x="1932.0" y="1316.0" width="83.7" height="34.6" rx="4" fill="#a9d6e5" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="nau-16" x="2015.7" y="1316.0" width="86.5" height="34.6" rx="4" fill="#a9d6e5" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="nau-7" x="1932.0" y="1350.6" width="83.7" height="34.6" rx="4" fill="#a9d6e5" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="nau-17" x="2015.7" y="1350.6" width="86.5" height="34.6" rx="4" fill="#a9d6e5" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="nau-8" x="1932.0" y="1385.2" width="83.7" height="34.6" rx="4" fill="#a9d6e5" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="nau-18" x="2015.7" y="1385.2" width="86.5" height="34.6" rx="4" fill="#a9d6e5" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="nau-9" x="1932.0" y="1419.8" width="83.7" height="34.6" rx="4" fill="#a9d6e5" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="nau-19" x="2015.7" y="1419.8" width="86.5" height="34.6" rx="4" fill="#a9d6e5" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="nau-10" x="1932.0" y="1454.4" width="83.7" height="33.7" rx="4" fill="#a9d6e5" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="nau-20" x="2015.7" y="1454.4" width="86.5" height="33.7" rx="4" fill="#a9d6e5" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/></g>
+<g id="zone-qcross"><rect id="qcross-1" x="621.0" y="1909.0" width="87.4" height="44.1" rx="4" fill="#a9d6e5" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="qcross-2" x="621.0" y="1953.1" width="87.4" height="44.1" rx="4" fill="#a9d6e5" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="qcross-3" x="621.0" y="1997.2" width="87.4" height="44.1" rx="4" fill="#a9d6e5" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="qcross-4" x="621.0" y="2041.3" width="87.4" height="43.0" rx="4" fill="#a9d6e5" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="qcross-5" x="621.0" y="2084.3" width="87.4" height="44.1" rx="4" fill="#a9d6e5" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="qcross-6" x="621.0" y="2128.4" width="87.4" height="44.1" rx="4" fill="#a9d6e5" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="qcross-7" x="621.0" y="2172.6" width="87.4" height="44.1" rx="4" fill="#a9d6e5" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="qcross-8" x="621.0" y="2216.7" width="87.4" height="44.1" rx="4" fill="#a9d6e5" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="qcross-9" x="621.0" y="2260.8" width="87.4" height="66.2" rx="4" fill="#a9d6e5" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="qcross-10" x="621.0" y="2326.9" width="87.4" height="57.3" rx="4" fill="#a9d6e5" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="qcross-11" x="621.0" y="2428.4" width="87.4" height="44.1" rx="4" fill="#a9d6e5" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/></g>
+<g id="zone-ponis"><rect id="ponis-1" x="1541.0" y="954.5" width="349.6" height="120.0" rx="4" fill="#cbbfe0" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="ponis-2" x="1541.0" y="1074.5" width="182.9" height="120.0" rx="4" fill="#cbbfe0" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="ponis-3" x="1541.0" y="1194.4" width="182.9" height="118.5" rx="4" fill="#cbbfe0" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="ponis-4" x="1541.0" y="1312.9" width="182.9" height="120.0" rx="4" fill="#cbbfe0" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="ponis-5" x="1723.9" y="1074.5" width="166.7" height="120.0" rx="4" fill="#cbbfe0" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="ponis-6" x="1723.9" y="1194.4" width="166.7" height="118.5" rx="4" fill="#cbbfe0" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="ponis-7a" x="1723.9" y="1312.9" width="129.1" height="60.0" rx="4" fill="#cbbfe0" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="ponis-7b" x="1723.9" y="1372.9" width="166.7" height="60.0" rx="4" fill="#cbbfe0" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/></g>
+<g id="zone-sinia"><rect id="sinia-1" x="1575.4" y="1777.9" width="45.3" height="22.2" rx="4" fill="#eab4b4" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="sinia-2" x="1620.7" y="1777.9" width="98.4" height="44.4" rx="4" fill="#eab4b4" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="sinia-4" x="1719.1" y="1777.9" width="50.2" height="44.4" rx="4" fill="#eab4b4" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="sinia-5" x="1769.3" y="1777.9" width="51.2" height="44.4" rx="4" fill="#eab4b4" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="sinia-5b" x="1820.4" y="1777.9" width="29.5" height="88.8" rx="4" fill="#eab4b4" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="sinia-6" x="1850.0" y="1777.9" width="59.0" height="88.8" rx="4" fill="#eab4b4" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="sinia-7b" x="1513.4" y="1822.3" width="59.0" height="44.4" rx="4" fill="#eab4b4" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="sinia-7" x="1513.4" y="1866.7" width="62.0" height="168.8" rx="4" fill="#eab4b4" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="sinia-8" x="1575.4" y="1866.7" width="45.3" height="168.8" rx="4" fill="#eab4b4" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="sinia-9" x="1620.7" y="1822.3" width="50.2" height="213.2" rx="4" fill="#eab4b4" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="sinia-10" x="1670.9" y="1822.3" width="48.2" height="213.2" rx="4" fill="#eab4b4" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="sinia-11" x="1719.1" y="1822.3" width="50.2" height="213.2" rx="4" fill="#eab4b4" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="sinia-12" x="1769.3" y="1822.3" width="51.2" height="213.2" rx="4" fill="#eab4b4" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="sinia-13" x="1820.4" y="1968.9" width="29.5" height="66.6" rx="4" fill="#eab4b4" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="sinia-14" x="1820.4" y="1902.3" width="29.5" height="66.6" rx="4" fill="#eab4b4" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/></g>
+<g id="zone-pati"><rect id="pati-1" x="1396.1" y="1815.7" width="71.3" height="28.1" rx="4" fill="#f3c4f3" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="pati-2" x="1396.1" y="1843.7" width="71.3" height="28.1" rx="4" fill="#f3c4f3" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/></g>
+<g id="zone-pcross"><rect id="pcross-1" x="644.0" y="2546.1" width="92.0" height="52.0" rx="4" fill="#a6e0a6" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="pcross-14" x="496.8" y="2546.1" width="105.8" height="52.0" rx="4" fill="#a6e0a6" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="pcross-2" x="644.0" y="2598.1" width="92.0" height="52.0" rx="4" fill="#a6e0a6" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="pcross-15" x="496.8" y="2598.1" width="105.8" height="52.0" rx="4" fill="#a6e0a6" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="pcross-3" x="644.0" y="2650.1" width="92.0" height="52.0" rx="4" fill="#a6e0a6" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="pcross-16" x="496.8" y="2650.1" width="105.8" height="52.0" rx="4" fill="#a6e0a6" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="pcross-4" x="644.0" y="2702.1" width="92.0" height="53.3" rx="4" fill="#a6e0a6" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="pcross-17" x="496.8" y="2702.1" width="105.8" height="53.3" rx="4" fill="#a6e0a6" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="pcross-5" x="644.0" y="2755.4" width="92.0" height="52.0" rx="4" fill="#a6e0a6" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="pcross-18" x="496.8" y="2755.4" width="105.8" height="52.0" rx="4" fill="#a6e0a6" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="pcross-6" x="644.0" y="2807.4" width="92.0" height="52.0" rx="4" fill="#a6e0a6" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="pcross-19" x="496.8" y="2807.4" width="105.8" height="52.0" rx="4" fill="#a6e0a6" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="pcross-7" x="644.0" y="2859.4" width="92.0" height="85.8" rx="4" fill="#a6e0a6" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="pcross-20" x="496.8" y="2859.4" width="105.8" height="52.0" rx="4" fill="#a6e0a6" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="pcross-21" x="496.8" y="2911.4" width="105.8" height="33.8" rx="4" fill="#a6e0a6" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="pcross-8" x="644.0" y="2945.2" width="92.0" height="100.1" rx="4" fill="#a6e0a6" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="pcross-22" x="496.8" y="2945.2" width="105.8" height="37.7" rx="4" fill="#a6e0a6" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="pcross-23" x="496.8" y="2982.9" width="105.8" height="62.4" rx="4" fill="#a6e0a6" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="pcross-9" x="644.0" y="3045.3" width="92.0" height="53.3" rx="4" fill="#a6e0a6" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="pcross-24" x="496.8" y="3045.3" width="105.8" height="53.3" rx="4" fill="#a6e0a6" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="pcross-10" x="644.0" y="3098.6" width="92.0" height="52.0" rx="4" fill="#a6e0a6" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="pcross-11" x="644.0" y="3150.6" width="92.0" height="52.0" rx="4" fill="#a6e0a6" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="pcross-12" x="644.0" y="3202.6" width="92.0" height="68.9" rx="4" fill="#a6e0a6" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="pcross-13" x="644.0" y="3271.5" width="92.0" height="52.0" rx="4" fill="#a6e0a6" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/></g>
+<g id="zone-cross"><rect id="cross-1" x="253.0" y="2638.1" width="119.6" height="28.6" rx="4" fill="#a6e0a6" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="cross-2" x="253.0" y="2666.7" width="119.6" height="28.6" rx="4" fill="#a6e0a6" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="cross-3" x="253.0" y="2695.2" width="119.6" height="28.6" rx="4" fill="#a6e0a6" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="cross-4" x="253.0" y="2752.3" width="119.6" height="37.1" rx="4" fill="#a6e0a6" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="cross-6" x="253.0" y="2789.4" width="119.6" height="41.4" rx="4" fill="#a6e0a6" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="cross-7" x="253.0" y="2830.8" width="119.6" height="68.5" rx="4" fill="#a6e0a6" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="cross-8" x="253.0" y="2899.4" width="119.6" height="30.0" rx="4" fill="#a6e0a6" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="cross-9" x="253.0" y="2929.4" width="119.6" height="28.6" rx="4" fill="#a6e0a6" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="cross-10" x="253.0" y="2957.9" width="119.6" height="28.6" rx="4" fill="#a6e0a6" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="cross-11" x="253.0" y="2986.5" width="119.6" height="28.6" rx="4" fill="#a6e0a6" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="cross-12" x="253.0" y="3015.0" width="119.6" height="28.6" rx="4" fill="#a6e0a6" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="cross-13" x="253.0" y="3043.6" width="119.6" height="28.6" rx="4" fill="#a6e0a6" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="cross-14" x="253.0" y="3072.1" width="119.6" height="47.1" rx="4" fill="#a6e0a6" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="cross-15" x="253.0" y="3119.3" width="119.6" height="28.6" rx="4" fill="#a6e0a6" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="cross-16" x="253.0" y="3147.8" width="119.6" height="28.6" rx="4" fill="#a6e0a6" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="cross-17" x="253.0" y="3176.4" width="119.6" height="28.6" rx="4" fill="#a6e0a6" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="cross-18" x="253.0" y="3204.9" width="119.6" height="51.4" rx="4" fill="#a6e0a6" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="cross-19" x="253.0" y="3256.3" width="119.6" height="55.7" rx="4" fill="#a6e0a6" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/></g>
+<g id="zone-escola"><rect id="escola-a1" x="1338.6" y="2559.9" width="124.2" height="60.9" rx="4" fill="#f3ec9c" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="escola-a2" x="1338.6" y="2620.8" width="124.2" height="60.9" rx="4" fill="#f3ec9c" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="escola-a3" x="1338.6" y="2681.6" width="124.2" height="80.6" rx="4" fill="#f3ec9c" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="escola-a4" x="1338.6" y="2762.3" width="124.2" height="60.9" rx="4" fill="#f3ec9c" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="escola-a5" x="1338.6" y="2823.1" width="124.2" height="85.2" rx="4" fill="#f3ec9c" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="escola-a6" x="1338.6" y="2908.4" width="124.2" height="89.8" rx="4" fill="#f3ec9c" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="escola-a7" x="1338.6" y="2998.1" width="124.2" height="60.9" rx="4" fill="#f3ec9c" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="escola-b1" x="1499.6" y="2421.9" width="96.6" height="51.6" rx="4" fill="#f3ec9c" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="escola-b2" x="1499.6" y="2473.5" width="96.6" height="33.5" rx="4" fill="#f3ec9c" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="escola-b3" x="1499.6" y="2507.1" width="96.6" height="99.3" rx="4" fill="#f3ec9c" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="escola-b4" x="1499.6" y="2606.4" width="96.6" height="54.7" rx="4" fill="#f3ec9c" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="escola-b5" x="1499.6" y="2661.1" width="96.6" height="53.2" rx="4" fill="#f3ec9c" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="escola-b6" x="1499.6" y="2714.2" width="96.6" height="26.6" rx="4" fill="#f3ec9c" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="escola-b7" x="1499.6" y="2740.8" width="96.6" height="70.5" rx="4" fill="#f3ec9c" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="escola-b8" x="1499.6" y="2811.3" width="96.6" height="53.2" rx="4" fill="#f3ec9c" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="escola-b9" x="1499.6" y="2864.4" width="96.6" height="74.4" rx="4" fill="#f3ec9c" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="escola-b10" x="1499.6" y="2938.9" width="96.6" height="78.4" rx="4" fill="#f3ec9c" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/>
+<rect id="escola-b11" x="1499.6" y="3017.3" width="96.6" height="53.2" rx="4" fill="#f3ec9c" stroke="#24402f" stroke-opacity="0.35" stroke-width="1.5"/></g>
+</g>
+<g id="Teksten" i:layer="yes">
+<text id="tekst-padocs-camp" text-anchor="middle" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="15" fill="#24402f"><tspan x="816.5" y="489.40">Pàdocs Camp</tspan></text>
+<text id="tekst-sector-vies" text-anchor="middle" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="15" fill="#24402f"><tspan x="1672.1" y="85.75">Sector Vies</tspan></text>
+<text id="tekst-aula-4" text-anchor="middle" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="12" fill="#6f6a5c"><tspan x="575" y="817.25">Aula 4</tspan></text>
+<text id="tekst-aula-3" text-anchor="middle" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="12" fill="#6f6a5c"><tspan x="575" y="894.30">Aula 3</tspan></text>
+<text id="tekst-aula-2" text-anchor="middle" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="12" fill="#6f6a5c"><tspan x="575" y="957.55">Aula 2</tspan></text>
+<text id="tekst-aula-1" text-anchor="middle" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="12" fill="#6f6a5c"><tspan x="575" y="1020.80">Aula 1</tspan></text>
+<text id="tekst-magatzem" text-anchor="middle" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="12" fill="#6f6a5c"><tspan x="575" y="1085.20">Magatzem</tspan></text>
+<text id="tekst-pista-salt" text-anchor="middle" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="24" fill="#a2916b"><tspan x="389.85" y="1539.05">PISTA SALT</tspan></text>
+<text id="tekst-quadres-nau" text-anchor="middle" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="15" fill="#24402f"><tspan x="2017.1" y="1128.80">Quadres nau</tspan></text>
+<text id="tekst-padocs-ponis" text-anchor="middle" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="15" fill="#24402f"><tspan x="1715.8" y="940.20">Pàdocs Ponis</tspan></text>
+<text id="tekst-quadres-cross" text-anchor="middle" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="15" fill="#24402f"><tspan x="664.7" y="1894.70">Quadres Cross</tspan></text>
+<text id="tekst-corral" text-anchor="middle" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="12" fill="#6f6a5c"><tspan x="1431.75" y="1318.65">CORRAL</tspan></text>
+<text id="tekst-piscina" text-anchor="middle" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#6f6a5c"><tspan x="1390.3" y="1411.55">PISCINA</tspan></text>
+<text id="tekst-forratge" text-anchor="middle" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="12" fill="#6f6a5c"><tspan x="1991.8" y="1598.10">FORRATGE</tspan></text>
+<text id="tekst-femer" text-anchor="middle" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="12" fill="#6f6a5c"><tspan x="2072.3" y="1598.10">FEMER</tspan></text>
+<text id="tekst-casa-anna" text-anchor="middle" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="12" fill="#6f6a5c"><tspan x="1419.62" y="1545.20">CASA ANNA</tspan></text>
+<text id="tekst-pista-ponis" text-anchor="middle" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="24" fill="#a2916b"><tspan x="1707.75" y="1551.70">PISTA PONIS</tspan></text>
+<text id="tekst-aula-biblioteca" text-anchor="middle" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="9.5" fill="#6f6a5c"><tspan x="1909" y="1589.70">AULA /</tspan><tspan x="1909" y="1600.15">BIBLIOTECA</tspan></text>
+<text id="tekst-magatzem-2" text-anchor="middle" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="5.5" fill="#6f6a5c"><tspan x="1352.97" y="1633.02">MAGATZEM</tspan></text>
+<text id="tekst-aula-lavoratori" text-anchor="middle" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="12" fill="#6f6a5c"><tspan x="1419.62" y="1665.10">AULA /</tspan><tspan x="1419.62" y="1678.30">LAVORATORI</tspan></text>
+<text id="tekst-magatzem-3" text-anchor="middle" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="5.5" fill="#6f6a5c"><tspan x="1352.97" y="1697.42">MAGATZEM</tspan></text>
+<text id="tekst-viruta" text-anchor="middle" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="12" fill="#6f6a5c"><tspan x="2035.5" y="1680.90">VIRUTA</tspan></text>
+<text id="tekst-parking" text-anchor="middle" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="12" fill="#6f6a5c"><tspan x="1784.8" y="1731.50">Pàrking</tspan></text>
+<text id="tekst-guadarnes" text-anchor="middle" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="12" fill="#6f6a5c"><tspan x="664.7" y="2410.55">GUADARNES</tspan></text>
+<text id="tekst-pati" text-anchor="middle" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="12" fill="#6f6a5c"><tspan x="1352.97" y="1884.45">Pati</tspan></text>
+<text id="tekst-guadarnes-2" text-anchor="middle" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="12" fill="#6f6a5c"><tspan x="1431.75" y="1791.78">Guadarnés</tspan></text>
+<text id="tekst-quadres-pati" text-anchor="middle" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="15" fill="#24402f"><tspan x="1271.9" y="1847.55">Quadres pati</tspan></text>
+<text id="tekst-magatzem-ferradors" text-anchor="middle" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="12" fill="#6f6a5c"><tspan x="577.3" y="2448.05">MAGATZEM</tspan><tspan x="577.3" y="2461.25">FERRADORS</tspan></text>
+<text id="tekst-secretaria" text-anchor="middle" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="10" fill="#6f6a5c"><tspan x="1431.75" y="1897.77">SECRETARIA</tspan></text>
+<text id="tekst-padocs-sinia" text-anchor="middle" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="15" fill="#24402f"><tspan x="1614.6" y="1765.90">Pàdocs Sínia</tspan></text>
+<text id="tekst-direccio" text-anchor="middle" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="12" fill="#6f6a5c"><tspan x="1431.75" y="1935.04">DIRECCIÓ</tspan></text>
+<text id="tekst-wc" text-anchor="middle" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="12" fill="#6f6a5c"><tspan x="1431.75" y="1977.08">WC</tspan></text>
+<text id="tekst-padocs-cross" text-anchor="middle" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="15" fill="#24402f"><tspan x="634.8" y="2528.35">Pàdocs Cross</tspan></text>
+<text id="tekst-zona-preparacio-taes" text-anchor="middle" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="12" fill="#6f6a5c"><tspan x="1400.7" y="2067.35">ZONA PREPARACIÓ</tspan><tspan x="1400.7" y="2080.55">TAES</tspan></text>
+<text id="tekst-pista-poltres" text-anchor="middle" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="24" fill="#a2916b"><tspan x="1782.5" y="2232.50">PISTA POLTRES</tspan></text>
+<text id="tekst-aula-5" text-anchor="middle" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="12" fill="#6f6a5c"><tspan x="1419.62" y="2160.32">AULA 5</tspan></text>
+<text id="tekst-cross" text-anchor="middle" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="24" fill="#a2916b"><tspan x="312.8" y="2595.90">CROSS</tspan></text>
+<text id="tekst-vestidors" text-anchor="middle" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="12" fill="#6f6a5c"><tspan x="1419.62" y="2195.09">VESTIDORS</tspan></text>
+<text id="tekst-sala-profes" text-anchor="middle" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="12" fill="#6f6a5c"><tspan x="1419.62" y="2229.49">SALA PROFES</tspan></text>
+<text id="tekst-pista-doma" text-anchor="middle" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="24" fill="#a2916b"><tspan x="1803.2" y="2760.35">PISTA DOMA</tspan></text>
+<text id="tekst-zona-preparar-escola" text-anchor="middle" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="10" fill="#6f6a5c"><tspan x="1365.05" y="2400.60">ZONA</tspan><tspan x="1365.05" y="2411.60">PREPARAR</tspan><tspan x="1365.05" y="2422.60">ESCOLA</tspan></text>
+<text id="tekst-guadarnes-3" text-anchor="middle" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="10" fill="#6f6a5c"><tspan x="1431.75" y="2432.72">GUADARNES</tspan></text>
+<text id="tekst-futura-potrera-ovalada" text-anchor="middle" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="12" fill="#6f6a5c"><tspan x="350.75" y="2033.95">Futura potrera ovalada</tspan></text>
+<text id="tekst-potrera" text-anchor="middle" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="12" fill="#6f6a5c"><tspan x="2019.4" y="1809.70">Potrera</tspan></text>
+<text id="tekst-sinia" text-anchor="middle" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="12" fill="#6f6a5c"><tspan x="2019.4" y="1966.10">Sínia</tspan></text>
+<text id="tekst-noord" x="148.6" y="92.6" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="22" fill="#24402f">N</text>
+<text id="tekst-espai" text-anchor="middle" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="16" fill="#5f7a4b"><tspan x="287.5" y="1075.10">Espai Botànic</tspan></text>
+<text id="tekst-parking-2" text-anchor="middle" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="18" fill="#8b7763"><tspan x="1846.9" y="247.80">PARKING</tspan></text>
+</g>
+<g id="Nummers" i:layer="yes">
+<g id="nummers-camp"><text id="nr-camp-6" x="647.0" y="515.0" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">6</text>
+<text id="nr-camp-5" x="647.0" y="604.7" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">5</text>
+<text id="nr-camp-4" x="743.6" y="991.1" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">4</text>
+<text id="nr-camp-3" x="743.6" y="1389.0" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">3</text>
+<text id="nr-camp-6b" x="849.4" y="515.0" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">6B</text>
+<text id="nr-camp-5b" x="849.4" y="604.7" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">5B</text>
+<text id="nr-camp-4b" x="849.4" y="991.1" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">4B</text>
+<text id="nr-camp-4c" x="849.4" y="1228.0" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">4C</text>
+<text id="nr-camp-2" x="849.4" y="1331.5" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">2</text>
+<text id="nr-camp-1" x="920.7" y="1331.5" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">1</text></g>
+<g id="nummers-vies"><text id="nr-vies-1" x="1626.8" y="112.5" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">1</text>
+<text id="nr-vies-2" x="1626.8" y="141.0" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">2</text>
+<text id="nr-vies-3" x="1626.8" y="209.4" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">3</text>
+<text id="nr-vies-4" x="1626.8" y="237.9" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">4</text>
+<text id="nr-vies-5" x="1626.8" y="283.6" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">5</text>
+<text id="nr-vies-6" x="1626.8" y="312.1" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">6</text>
+<text id="nr-vies-7" x="1626.8" y="340.6" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">7</text>
+<text id="nr-vies-8" x="1626.8" y="369.1" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">8</text>
+<text id="nr-vies-9" x="1626.8" y="397.6" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">9</text>
+<text id="nr-vies-10" x="1626.8" y="426.1" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">10</text>
+<text id="nr-vies-11" x="1626.8" y="454.6" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">11</text>
+<text id="nr-vies-12" x="1626.8" y="500.2" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">12</text>
+<text id="nr-vies-13" x="1626.8" y="528.7" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">13</text>
+<text id="nr-vies-14" x="1626.8" y="574.3" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">14</text>
+<text id="nr-vies-15" x="1626.8" y="602.8" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">15</text>
+<text id="nr-vies-16" x="1626.8" y="631.4" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">16</text>
+<text id="nr-vies-17" x="1626.8" y="659.9" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">17</text>
+<text id="nr-vies-18" x="1626.8" y="688.4" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">18</text>
+<text id="nr-vies-19" x="1626.8" y="734.0" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">19</text>
+<text id="nr-vies-20" x="1626.8" y="762.5" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">20</text></g>
+<g id="nummers-nau"><text id="nr-nau-1" x="1935.0" y="1152.1" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">1</text>
+<text id="nr-nau-11" x="2018.7" y="1152.1" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">11</text>
+<text id="nr-nau-2" x="1935.0" y="1186.7" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">2</text>
+<text id="nr-nau-12" x="2018.7" y="1186.7" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">12</text>
+<text id="nr-nau-3" x="1935.0" y="1221.3" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">3</text>
+<text id="nr-nau-13" x="2018.7" y="1221.3" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">13</text>
+<text id="nr-nau-4" x="1935.0" y="1255.9" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">4</text>
+<text id="nr-nau-14" x="2018.7" y="1255.9" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">14</text>
+<text id="nr-nau-5" x="1935.0" y="1290.4" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">5</text>
+<text id="nr-nau-15" x="2018.7" y="1290.4" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">15</text>
+<text id="nr-nau-6" x="1935.0" y="1325.0" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">6</text>
+<text id="nr-nau-16" x="2018.7" y="1325.0" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">16</text>
+<text id="nr-nau-7" x="1935.0" y="1359.6" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">7</text>
+<text id="nr-nau-17" x="2018.7" y="1359.6" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">17</text>
+<text id="nr-nau-8" x="1935.0" y="1394.2" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">8</text>
+<text id="nr-nau-18" x="2018.7" y="1394.2" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">18</text>
+<text id="nr-nau-9" x="1935.0" y="1428.8" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">9</text>
+<text id="nr-nau-19" x="2018.7" y="1428.8" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">19</text>
+<text id="nr-nau-10" x="1935.0" y="1463.4" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">10</text>
+<text id="nr-nau-20" x="2018.7" y="1463.4" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">20</text></g>
+<g id="nummers-qcross"><text id="nr-qcross-1" x="624.0" y="1918.0" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">1</text>
+<text id="nr-qcross-2" x="624.0" y="1962.1" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">2</text>
+<text id="nr-qcross-3" x="624.0" y="2006.2" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">3</text>
+<text id="nr-qcross-4" x="624.0" y="2050.3" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">4</text>
+<text id="nr-qcross-5" x="624.0" y="2093.3" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">5</text>
+<text id="nr-qcross-6" x="624.0" y="2137.4" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">6</text>
+<text id="nr-qcross-7" x="624.0" y="2181.6" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">7</text>
+<text id="nr-qcross-8" x="624.0" y="2225.7" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">8</text>
+<text id="nr-qcross-9" x="624.0" y="2269.8" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">9</text>
+<text id="nr-qcross-10" x="624.0" y="2335.9" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">10</text>
+<text id="nr-qcross-11" x="624.0" y="2437.4" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">11</text></g>
+<g id="nummers-ponis"><text id="nr-ponis-1" x="1544.0" y="963.5" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">1</text>
+<text id="nr-ponis-2" x="1544.0" y="1083.5" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">2</text>
+<text id="nr-ponis-3" x="1544.0" y="1203.4" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">3</text>
+<text id="nr-ponis-4" x="1544.0" y="1321.9" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">4</text>
+<text id="nr-ponis-5" x="1726.9" y="1083.5" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">5</text>
+<text id="nr-ponis-6" x="1726.9" y="1203.4" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">6</text>
+<text id="nr-ponis-7a" x="1726.9" y="1321.9" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">7A</text>
+<text id="nr-ponis-7b" x="1726.9" y="1381.9" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">7B</text></g>
+<g id="nummers-sinia"><text id="nr-sinia-1" x="1578.4" y="1786.9" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">1</text>
+<text id="nr-sinia-2" x="1623.7" y="1786.9" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">2</text>
+<text id="nr-sinia-4" x="1722.1" y="1786.9" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">4</text>
+<text id="nr-sinia-5" x="1772.3" y="1786.9" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">5</text>
+<text id="nr-sinia-5b" x="1823.4" y="1786.9" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">5B</text>
+<text id="nr-sinia-6" x="1853.0" y="1786.9" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">6</text>
+<text id="nr-sinia-7b" x="1516.4" y="1831.3" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">7B</text>
+<text id="nr-sinia-7" x="1516.4" y="1875.7" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">7</text>
+<text id="nr-sinia-8" x="1578.4" y="1875.7" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">8</text>
+<text id="nr-sinia-9" x="1623.7" y="1831.3" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">9</text>
+<text id="nr-sinia-10" x="1673.9" y="1831.3" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">10</text>
+<text id="nr-sinia-11" x="1722.1" y="1831.3" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">11</text>
+<text id="nr-sinia-12" x="1772.3" y="1831.3" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">12</text>
+<text id="nr-sinia-13" x="1823.4" y="1977.9" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">13</text>
+<text id="nr-sinia-14" x="1823.4" y="1911.3" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">14</text></g>
+<g id="nummers-pati"><text id="nr-pati-1" x="1399.1" y="1824.7" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">1</text>
+<text id="nr-pati-2" x="1399.1" y="1852.7" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">2</text></g>
+<g id="nummers-pcross"><text id="nr-pcross-1" x="647.0" y="2555.1" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">1</text>
+<text id="nr-pcross-14" x="499.8" y="2555.1" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">14</text>
+<text id="nr-pcross-2" x="647.0" y="2607.1" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">2</text>
+<text id="nr-pcross-15" x="499.8" y="2607.1" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">15</text>
+<text id="nr-pcross-3" x="647.0" y="2659.1" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">3</text>
+<text id="nr-pcross-16" x="499.8" y="2659.1" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">16</text>
+<text id="nr-pcross-4" x="647.0" y="2711.1" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">4</text>
+<text id="nr-pcross-17" x="499.8" y="2711.1" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">17</text>
+<text id="nr-pcross-5" x="647.0" y="2764.4" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">5</text>
+<text id="nr-pcross-18" x="499.8" y="2764.4" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">18</text>
+<text id="nr-pcross-6" x="647.0" y="2816.4" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">6</text>
+<text id="nr-pcross-19" x="499.8" y="2816.4" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">19</text>
+<text id="nr-pcross-7" x="647.0" y="2868.4" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">7</text>
+<text id="nr-pcross-20" x="499.8" y="2868.4" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">20</text>
+<text id="nr-pcross-21" x="499.8" y="2920.4" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">21</text>
+<text id="nr-pcross-8" x="647.0" y="2954.2" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">8</text>
+<text id="nr-pcross-22" x="499.8" y="2954.2" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">22</text>
+<text id="nr-pcross-23" x="499.8" y="2991.9" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">23</text>
+<text id="nr-pcross-9" x="647.0" y="3054.3" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">9</text>
+<text id="nr-pcross-24" x="499.8" y="3054.3" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">24</text>
+<text id="nr-pcross-10" x="647.0" y="3107.6" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">10</text>
+<text id="nr-pcross-11" x="647.0" y="3159.6" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">11</text>
+<text id="nr-pcross-12" x="647.0" y="3211.6" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">12</text>
+<text id="nr-pcross-13" x="647.0" y="3280.5" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">13</text></g>
+<g id="nummers-cross"><text id="nr-cross-1" x="256.0" y="2647.1" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">1</text>
+<text id="nr-cross-2" x="256.0" y="2675.7" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">2</text>
+<text id="nr-cross-3" x="256.0" y="2704.2" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">3</text>
+<text id="nr-cross-4" x="256.0" y="2761.3" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">4</text>
+<text id="nr-cross-6" x="256.0" y="2798.4" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">6</text>
+<text id="nr-cross-7" x="256.0" y="2839.8" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">7</text>
+<text id="nr-cross-8" x="256.0" y="2908.4" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">8</text>
+<text id="nr-cross-9" x="256.0" y="2938.4" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">9</text>
+<text id="nr-cross-10" x="256.0" y="2966.9" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">10</text>
+<text id="nr-cross-11" x="256.0" y="2995.5" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">11</text>
+<text id="nr-cross-12" x="256.0" y="3024.0" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">12</text>
+<text id="nr-cross-13" x="256.0" y="3052.6" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">13</text>
+<text id="nr-cross-14" x="256.0" y="3081.1" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">14</text>
+<text id="nr-cross-15" x="256.0" y="3128.3" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">15</text>
+<text id="nr-cross-16" x="256.0" y="3156.8" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">16</text>
+<text id="nr-cross-17" x="256.0" y="3185.4" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">17</text>
+<text id="nr-cross-18" x="256.0" y="3213.9" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">18</text>
+<text id="nr-cross-19" x="256.0" y="3265.3" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">19</text></g>
+<g id="nummers-escola"><text id="nr-escola-a1" x="1341.6" y="2568.9" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">A1</text>
+<text id="nr-escola-a2" x="1341.6" y="2629.8" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">A2</text>
+<text id="nr-escola-a3" x="1341.6" y="2690.6" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">A3</text>
+<text id="nr-escola-a4" x="1341.6" y="2771.3" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">A4</text>
+<text id="nr-escola-a5" x="1341.6" y="2832.1" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">A5</text>
+<text id="nr-escola-a6" x="1341.6" y="2917.4" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">A6</text>
+<text id="nr-escola-a7" x="1341.6" y="3007.1" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">A7</text>
+<text id="nr-escola-b1" x="1502.6" y="2430.9" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">B1</text>
+<text id="nr-escola-b2" x="1502.6" y="2482.5" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">B2</text>
+<text id="nr-escola-b3" x="1502.6" y="2516.1" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">B3</text>
+<text id="nr-escola-b4" x="1502.6" y="2615.4" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">B4</text>
+<text id="nr-escola-b5" x="1502.6" y="2670.1" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">B5</text>
+<text id="nr-escola-b6" x="1502.6" y="2723.2" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">B6</text>
+<text id="nr-escola-b7" x="1502.6" y="2749.8" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">B7</text>
+<text id="nr-escola-b8" x="1502.6" y="2820.3" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">B8</text>
+<text id="nr-escola-b9" x="1502.6" y="2873.4" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">B9</text>
+<text id="nr-escola-b10" x="1502.6" y="2947.9" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">B10</text>
+<text id="nr-escola-b11" x="1502.6" y="3026.3" font-family="Arial-BoldMT, Arial, sans-serif" font-weight="700" font-size="8" fill="#4b574f">B11</text></g>
+</g>
+</svg>
